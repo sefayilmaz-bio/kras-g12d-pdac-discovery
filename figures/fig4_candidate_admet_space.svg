@@ -1,23 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" width="1120" height="500" role="img" aria-label="PubChem Physicochemical &amp; Drug-Likeness Landscape Across 4 Modalities">
-  <title>PubChem Physicochemical &amp; Drug-Likeness Landscape Across 4 Modalities</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 505" width="1140" height="505" role="img" aria-label="Live PubChem Physicochemical Space Across 19 KRAS G12D Candidates">
+  <title>Live PubChem Physicochemical Space Across 19 KRAS G12D Candidates</title>
   <defs>
     <style>
-      .t-title { font: 700 17px Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #0F172A; }
-      .t-sub { font: 400 11.5px Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #475569; }
-      .t-sec { font: 700 13px Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #1E293B; }
-      .t-lbl { font: 500 11px Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #334155; }
-      .t-sm { font: 500 9.8px Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #475569; }
-      .t-mono { font: 600 10.5px 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace; fill: #0F172A; }
-      .t-mono-w { font: 700 10px 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace; fill: #FFFFFF; }
+      .t-title { font: 700 16.5px Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #0F172A; }
+      .t-sub { font: 400 11px Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #475569; }
+      .t-sec { font: 700 12.5px Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #1E293B; }
+      .t-lbl { font: 500 10.5px Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #334155; }
+      .t-sm { font: 500 9.6px Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #475569; }
+      .t-mono { font: 600 10.2px 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace; fill: #0F172A; }
       .t-ax { font: 600 11px Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #334155; }
     </style>
   </defs>
-  <rect x="0" y="0" width="1120" height="500" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
-  <text x="28" y="34" class="t-title">Fig 4. Live PubChem Physicochemical &amp; Delivery Space (MW vs. TPSA Across 19 KRAS G12D Candidates)</text>
-  <text x="28" y="53" class="t-sub">Green box: Classical Oral Lipinski/Veber Rule-of-5 (MW ≤ 500 Da, TPSA ≤ 140 Å²). Blue box: Beyond-Rule-of-5 (bRo5) tractable PROTAC/Macrocycle zone.</text>
+  <rect x="0" y="0" width="1140" height="505" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="28" y="34" class="t-title">Fig 4. Live PubChem Physicochemical &amp; Delivery Space (MW vs. TPSA Across 19 Candidates)</text>
+  <text x="28" y="53" class="t-sub">18 of 19 compounds fetched live from NIH PubChem PUG-REST. Shaded boxes show Oral Ro5/Veber vs. bRo5 (PROTAC/Macrocycle) bounds.</text>
   <rect x="86" y="84" width="740" height="355" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
   <rect x="87" y="205.7" width="493.8" height="232.3" fill="#EFF6FF" stroke="#93C5FD" stroke-dasharray="4,3"/>
-  <text x="572.8" y="220.7" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="700" fill="#1D4ED8">bRo5 Tractable Zone (MW≤1150, TPSA≤230)</text>
+  <text x="572.8" y="220.7" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="700" fill="#1D4ED8">bRo5 Zone (MW≤1150, TPSA≤230)</text>
   <rect x="87" y="297.0" width="214.1" height="141.0" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5"/>
   <text x="295.1" y="311.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="700" fill="#047857">Oral Ro5/Veber</text>
   <line x1="172.0" y1="84" x2="172.0" y2="439" stroke="#E2E8F0" stroke-dasharray="2,3"/>
@@ -94,24 +93,24 @@
   <text x="852" y="102" class="t-sec">Modality Legend</text>
   <circle cx="859" cy="122" r="5.5" fill="#0F766E"/>
   <text x="872" y="126" class="t-lbl">Direct Switch-II Small Mol</text>
-  <circle cx="859" cy="146" r="5.5" fill="#0284C7"/>
-  <text x="872" y="150" class="t-lbl">Switch-I/II Groove (BI-2852)</text>
-  <circle cx="859" cy="170" r="5.5" fill="#DB2777"/>
-  <text x="872" y="174" class="t-lbl">Tri-Complex Molecular Glue</text>
-  <circle cx="859" cy="194" r="5.5" fill="#7C3AED"/>
-  <text x="872" y="198" class="t-lbl">PROTAC Degrader</text>
-  <circle cx="859" cy="218" r="5.5" fill="#EA580C"/>
-  <text x="872" y="222" class="t-lbl">Macrocyclic Peptide</text>
-  <circle cx="859" cy="242" r="5.5" fill="#16A34A"/>
-  <text x="872" y="246" class="t-lbl">Epigenetic / Repurposing Partner</text>
-  <rect x="852" y="286" width="244" height="152" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
-  <text x="864" y="308" class="t-sec">PDAC Delivery Insights</text>
-  <text x="864" y="328" class="t-sm">• Partner drugs (VT3989, Pelabresib,</text>
-  <text x="864" y="342.5" class="t-sm">  Inobrodib, Afatinib, HCQ) sit squarely</text>
-  <text x="864" y="357.0" class="t-sm">  in Oral Ro5 space (MW 336–535 Da).</text>
-  <text x="864" y="371.5" class="t-sm">• MRTX1133 &amp; HRS-4642 lie in bRo5,</text>
-  <text x="864" y="386.0" class="t-sm">  explaining liposomal/IV optimization.</text>
-  <text x="864" y="400.5" class="t-sm">• PROTACs (ACBI3, ASP3082) &amp; LUNA18</text>
-  <text x="864" y="415.0" class="t-sm">  exceed MW 1000 Da → require IV or</text>
-  <text x="864" y="429.5" class="t-sm">  chameleonic H-bond shielding.</text>
+  <circle cx="859" cy="145" r="5.5" fill="#0284C7"/>
+  <text x="872" y="149" class="t-lbl">Switch-I/II Probe (BI-2852)</text>
+  <circle cx="859" cy="168" r="5.5" fill="#DB2777"/>
+  <text x="872" y="172" class="t-lbl">Tri-Complex Molecular Glue</text>
+  <circle cx="859" cy="191" r="5.5" fill="#7C3AED"/>
+  <text x="872" y="195" class="t-lbl">PROTAC Degrader</text>
+  <circle cx="859" cy="214" r="5.5" fill="#EA580C"/>
+  <text x="872" y="218" class="t-lbl">Macrocyclic Peptide</text>
+  <circle cx="859" cy="237" r="5.5" fill="#16A34A"/>
+  <text x="872" y="241" class="t-lbl">Combo / Repurposing Partner</text>
+  <rect x="852" y="276" width="264" height="164" rx="10" fill="#FFFBEB" stroke="#FCD34D"/>
+  <text x="864" y="298" class="t-sec" fill="#92400E">Key Caveats (PMID-Verified)</text>
+  <text x="864" y="318" class="t-sm" fill="#78350F">• BI-2852: Ro5-like, BUT weak cellular</text>
+  <text x="864" y="332.8" class="t-sm" fill="#78350F">  potency (~6–10 µM) &amp; non-functional</text>
+  <text x="864" y="347.6" class="t-sm" fill="#78350F">  dimer artifact (PMID 32047043).</text>
+  <text x="864" y="362.40000000000003" class="t-sm" fill="#78350F">• HCQ: Good oral PK, BUT negative OS</text>
+  <text x="864" y="377.20000000000005" class="t-sm" fill="#78350F">  in metastatic PDAC RCT (PMID 31120501).</text>
+  <text x="864" y="392.00000000000006" class="t-sm" fill="#78350F">• Sulfasalazine: Colonic azo-cleavage</text>
+  <text x="864" y="406.80000000000007" class="t-sm" fill="#78350F">  limits systemic tumor exposure.</text>
+  <text x="864" y="421.6000000000001" class="t-sm" fill="#78350F">• PROTACs / LUNA18: MW &gt; 1000 Da (bRo5).</text>
 </svg>

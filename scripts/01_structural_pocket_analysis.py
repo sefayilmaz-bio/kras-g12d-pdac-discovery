@@ -1,26 +1,34 @@
 """
 01_structural_pocket_analysis.py
 --------------------------------
-Downloads real experimental X-ray / cryo-EM coordinates from RCSB PDB for 5 key
-KRAS therapeutic binding modes and performs quantitative 3D atomic analysis:
+Downloads real experimental X-ray / cryo-EM coordinates from RCSB PDB for 6 key
+KRAS therapeutic structures — explicitly verifying the position-12 allele of EVERY
+structure so G12D crystal structures are never conflated with G12C/G12V proxies:
 
-  1. 7RPZ (1.30 A) — KRAS G12D (GDP, OFF-state) + MRTX1133 (Switch-II Pocket)
-  2. 7T47 (1.27 A) — KRAS G12D (GppCp, ON-state) + MRTX1133 (Switch-II Pocket)
-  3. 6GJ8 (1.65 A) — KRAS G12D (GppCp, ON-state) + BI-2852 (Switch-I/II Groove)
-  4. 8TBK (1.26 A) — KRAS + RMC-7977 + Cyclophilin A (Molecular Glue Tri-Complex)
-  5. 8QU8 (3.50 A) — KRAS + ACBI3 PROTAC + VHL/EloB/EloC/Cul2/Rbx1 Ternary Complex
+  1. 7RPZ (1.30 A, X-ray)   — KRAS G12D (GDP, OFF) + MRTX1133 (Switch-II Pocket)
+  2. 7T47 (1.27 A, X-ray)   — KRAS G12D (GppCp, ON) + MRTX1133 (Switch-II Pocket)
+  3. 6GJ8 (1.65 A, X-ray)   — KRAS G12D (GppCp, ON) + BI-2852 (Switch-I/II Groove)
+  4. 8QVU (2.24 A, X-ray)   — KRAS G12D C118S (GDP) + ACBI3 + pVHL:EloC:EloB (True G12D PROTAC Crystal)
+  5. 8QU8 (3.50 A, cryo-EM) — KRAS G12V + ACBI3 + VHL/EloB/EloC/Cul2/Rbx1 (G12V Full-Cullin Reference)
+  6. 8TBK (1.26 A, X-ray)   — KRAS G12C + RMC-7977 + Cyclophilin A (G12C Tri-Complex Structural Proxy)
+
+SCIENTIFIC RIGOR NOTE:
+  This script reports ONLY directly measured 3D crystallographic geometry
+  (heavy-atom contacts <= 4.5 A, minimum distances in Angstroms, and ligand
+  atom solvent exposure). It does NOT invent heuristic ddG or fold-Kd numbers,
+  and explicitly notes that absence of direct steric contact does NOT rule out
+  allosteric or pocket-specific resistance mutations.
 
 Outputs (written to data/):
   - structural_summary.json
   - pocket_contacts.csv
-  - resistance_vulnerability_matrix.csv
+  - resistance_contact_matrix.csv
   - protac_exit_vectors_7rpz.csv
 """
 
 from __future__ import annotations
 
 import json
-import math
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -52,49 +60,63 @@ AROMATIC_RES = {"TYR", "PHE", "TRP", "HIS"}
 STRUCTURES = [
     {
         "pdb_id": "7RPZ",
+        "expected_allele": "G12D",
+        "allele_role": "True KRAS G12D (GDP / OFF)",
         "label": "KRAS G12D (GDP / OFF) + MRTX1133",
         "pocket_type": "Switch-II Pocket (OFF-state)",
         "modality": "Non-Covalent Small Molecule",
-        "ligand_hint": None,
     },
     {
         "pdb_id": "7T47",
+        "expected_allele": "G12D",
+        "allele_role": "True KRAS G12D (GppCp / ON)",
         "label": "KRAS G12D (GppCp / ON) + MRTX1133",
         "pocket_type": "Switch-II Pocket (ON-state)",
         "modality": "Non-Covalent Small Molecule",
-        "ligand_hint": None,
     },
     {
         "pdb_id": "6GJ8",
+        "expected_allele": "G12D",
+        "allele_role": "True KRAS G12D (GppCp / ON)",
         "label": "KRAS G12D (GppCp / ON) + BI-2852",
         "pocket_type": "Switch-I/II Groove",
-        "modality": "Switch-I/II Groove Binder",
-        "ligand_hint": None,
+        "modality": "Switch-I/II Groove Probe",
     },
     {
-        "pdb_id": "8TBK",
-        "label": "KRAS + RMC-7977 + CypA Tri-Complex",
-        "pocket_type": "Tri-Complex Molecular Glue Interface",
-        "modality": "Molecular Glue / Tri-Complex",
-        "ligand_hint": None,
+        "pdb_id": "8QVU",
+        "expected_allele": "G12D",
+        "allele_role": "True KRAS G12D C118S (GDP) + VHL:EloC:EloB",
+        "label": "KRAS G12D + ACBI3 + pVHL:EloC:EloB",
+        "pocket_type": "Switch-II PROTAC Ternary (G12D Crystal)",
+        "modality": "PROTAC Degrader",
     },
     {
         "pdb_id": "8QU8",
-        "label": "KRAS + PROTAC + VHL/Cul2 Ternary Complex",
-        "pocket_type": "PROTAC Ternary Interface (VHL)",
-        "modality": "PROTAC Degrader",
-        "ligand_hint": None,
+        "expected_allele": "G12V",
+        "allele_role": "G12V Structural Reference (Full Cul2/Rbx1 Cryo-EM)",
+        "label": "KRAS G12V + ACBI3 + VHL/Cul2/Rbx1",
+        "pocket_type": "Switch-II PROTAC (G12V Cryo-EM Ref)",
+        "modality": "PROTAC Reference (G12V)",
+    },
+    {
+        "pdb_id": "8TBK",
+        "expected_allele": "G12C",
+        "allele_role": "G12C Structural Proxy (No public G12D CypA PDB)",
+        "label": "KRAS G12C + RMC-7977 + CypA",
+        "pocket_type": "Tri-Complex Interface (G12C Proxy)",
+        "modality": "Molecular Glue Proxy (G12C)",
     },
 ]
 
-# Known clinically & preclinically observed Switch-II / on-target resistance substitutions
-RESISTANCE_MUTANTS = [
-    {"mut": "Y96D", "resseq": 96, "wt": "TYR", "alt": "ASP", "delta_charge": -1.0, "delta_hydro": -3.2, "mechanism": "Aromatic-to-acidic clash collapses Switch-II hydrophobic wall"},
-    {"mut": "R68S", "resseq": 68, "wt": "ARG", "alt": "SER", "delta_charge": -1.0, "delta_hydro": +0.6, "mechanism": "Eliminates cationic H-bond/cation-pi anchor at Switch-II rim"},
-    {"mut": "H95Q", "resseq": 95, "wt": "HIS", "alt": "GLN", "delta_charge": -0.3, "delta_hydro": -0.4, "mechanism": "Disrupts H95-Y96-Q99 water & pi-stacking network"},
-    {"mut": "H95D", "resseq": 95, "wt": "HIS", "alt": "ASP", "delta_charge": -1.3, "delta_hydro": -1.2, "mechanism": "Introduces anionic repulsion inside Switch-II helix alpha-3"},
-    {"mut": "Q99L", "resseq": 99, "wt": "GLN", "alt": "LEU", "delta_charge": 0.0, "delta_hydro": +2.8, "mechanism": "Steric bulk + loss of polar anchor near Switch-II base"},
-    {"mut": "D12V", "resseq": 12, "wt": "ASP", "alt": "VAL", "delta_charge": +1.0, "delta_hydro": +4.5, "mechanism": "Ablates Asp12 salt-bridge selectivity handle (allele switch)"},
+# Literature-reported Switch-II resistance sites (Dilly et al. Cancer Discov 2024 PMID 38975874;
+# Tanaka/Awad G12C/G12D Switch-II mutational spectra) + Switch-I/II effector-region control site (Y64)
+RESISTANCE_SITES = [
+    {"mut": "Y96D", "resseq": 96, "region": "Switch-II / alpha-3", "note": "Canonical Switch-II resistance site"},
+    {"mut": "H95D/Q", "resseq": 95, "region": "Switch-II / alpha-3", "note": "Switch-II H-bond/pi-network site"},
+    {"mut": "R68S", "resseq": 68, "region": "Switch-II rim", "note": "Cationic Switch-II rim anchor"},
+    {"mut": "Q99L", "resseq": 99, "region": "Switch-II base", "note": "Switch-II floor contact site"},
+    {"mut": "D12V", "resseq": 12, "region": "P-loop (Allele)", "note": "Asp12 selectivity handle"},
+    {"mut": "Y64", "resseq": 64, "region": "Switch-II / Effector", "note": "Shared Switch-II & Tri-Complex effector contact"},
 ]
 
 
@@ -147,13 +169,8 @@ def parse_pdb_atoms(path: Path) -> list[dict]:
             if elem == "H":
                 continue
             atoms.append({
-                "rec": rec,
-                "name": atom_name,
-                "resname": resname,
-                "chain": chain,
-                "resseq": resseq,
-                "x": x, "y": y, "z": z,
-                "elem": elem,
+                "rec": rec, "name": atom_name, "resname": resname,
+                "chain": chain, "resseq": resseq, "x": x, "y": y, "z": z, "elem": elem,
             })
     return atoms
 
@@ -185,26 +202,23 @@ def _tokenize_cif_line(line: str) -> list[str]:
 def parse_cif_atoms(path: Path) -> list[dict]:
     atoms = []
     cols = []
-    in_atom_loop = False
     with path.open("r", encoding="utf-8", errors="ignore") as f:
         lines = f.readlines()
 
     i = 0
     while i < len(lines):
-        line = lines[i].strip()
-        if line == "loop_":
+        if lines[i].strip() == "loop_":
             cols = []
             j = i + 1
             while j < len(lines) and lines[j].strip().startswith("_atom_site."):
                 cols.append(lines[j].strip())
                 j += 1
             if cols:
-                in_atom_loop = True
                 i = j
                 break
         i += 1
 
-    if not in_atom_loop:
+    if not cols:
         return atoms
 
     idx_map = {c: k for k, c in enumerate(cols)}
@@ -244,26 +258,19 @@ def parse_cif_atoms(path: Path) -> list[dict]:
         except ValueError:
             continue
         atoms.append({
-            "rec": rec,
-            "name": toks[atom_i],
-            "resname": toks[res_i],
-            "chain": toks[ch_i],
-            "resseq": resseq,
-            "x": x, "y": y, "z": z,
-            "elem": elem,
+            "rec": rec, "name": toks[atom_i], "resname": toks[res_i],
+            "chain": toks[ch_i], "resseq": resseq, "x": x, "y": y, "z": z, "elem": elem,
         })
     return atoms
 
 
 def identify_kras_chain(atoms: list[dict]) -> str:
-    """Identify the KRAS chain by matching signature KRAS G-domain motif residues (G10,A11,G/D/C12,G13,K16,T35,D57,Q61,Y96)."""
     chain_res: dict[str, dict[int, str]] = {}
     for a in atoms:
         if a["rec"] == "ATOM" and a["resname"] in STANDARD_AA:
             chain_res.setdefault(a["chain"], {})[a["resseq"]] = a["resname"]
 
-    best_chain = ""
-    best_score = -1
+    best_chain, best_score = "", -1
     signatures = [
         (10, {"GLY"}), (11, {"ALA"}), (12, {"ASP", "CYS", "GLY", "VAL"}),
         (13, {"GLY"}), (15, {"GLY"}), (16, {"LYS"}), (35, {"THR"}),
@@ -272,21 +279,18 @@ def identify_kras_chain(atoms: list[dict]) -> str:
     for ch, rmap in chain_res.items():
         score = sum(1 for pos, allowed in signatures if rmap.get(pos) in allowed)
         if score > best_score:
-            best_score = score
-            best_chain = ch
+            best_score, best_chain = score, ch
     return best_chain
 
 
 def identify_primary_ligand(atoms: list[dict], kras_atoms: list[dict]) -> tuple[str, str, int, list[dict]]:
-    """Find the largest drug-like HETATM ligand closest to the KRAS chain."""
     kras_xyz = np.array([[a["x"], a["y"], a["z"]] for a in kras_atoms], dtype=float)
     groups: dict[tuple[str, str, int], list[dict]] = {}
     for a in atoms:
         if a["rec"] == "HETATM" and a["resname"] not in WATER_AND_COFACTORS:
             groups.setdefault((a["resname"], a["chain"], a["resseq"]), []).append(a)
 
-    best_key = None
-    best_rank = (-1, -1.0)
+    best_key, best_rank = None, (-1, -1.0)
     for key, lig_atoms in groups.items():
         if len(lig_atoms) < 10:
             continue
@@ -297,8 +301,7 @@ def identify_primary_ligand(atoms: list[dict], kras_atoms: list[dict]) -> tuple[
         if min_d <= 5.0:
             rank = (len(lig_atoms) + contacts, -min_d)
             if rank > best_rank:
-                best_rank = rank
-                best_key = key
+                best_rank, best_key = rank, key
 
     if best_key is None:
         return ("NONE", "", 0, [])
@@ -324,12 +327,16 @@ def analyze_structure(spec: dict) -> tuple[dict, list[dict], list[dict]]:
     lig_xyz = np.array([[a["x"], a["y"], a["z"]] for a in lig_atoms], dtype=float)
     kras_xyz = np.array([[a["x"], a["y"], a["z"]] for a in kras_atoms], dtype=float)
 
-    # Group KRAS atoms by residue
     res_map: dict[tuple[int, str], list[dict]] = {}
     for a in kras_atoms:
         res_map.setdefault((a["resseq"], a["resname"]), []).append(a)
 
-    # Compute exact residue-ligand contacts (<= 4.5 A)
+    res12 = next((rn for (rs, rn) in res_map if rs == 12), "UNK")
+    allele_map = {"ASP": "G12D", "VAL": "G12V", "CYS": "G12C", "GLY": "WT (G12)"}
+    verified_allele = allele_map.get(res12, f"G12? ({res12})")
+    if verified_allele != spec["expected_allele"]:
+        raise RuntimeError(f"Allele mismatch on {pdb_id}: expected {spec['expected_allele']}, found {verified_allele}")
+
     contact_rows = []
     for (resseq, resname), r_atoms in sorted(res_map.items()):
         r_xyz = np.array([[a["x"], a["y"], a["z"]] for a in r_atoms], dtype=float)
@@ -338,31 +345,29 @@ def analyze_structure(spec: dict) -> tuple[dict, list[dict], list[dict]]:
         if min_d <= 4.5:
             n_contacts = int((dmat <= 4.5).sum())
             min_idx = np.unravel_index(int(np.argmin(dmat)), dmat.shape)
-            pa = r_atoms[min_idx[0]]
-            la = lig_atoms[min_idx[1]]
+            pa, la = r_atoms[min_idx[0]], lig_atoms[min_idx[1]]
 
-            # Classify dominant interaction type
             polar_d = np.inf
             for ii, ra in enumerate(r_atoms):
                 if ra["elem"] in POLAR_ATOMS:
                     for jj, lga in enumerate(lig_atoms):
-                        if lga["elem"] in POLAR_ATOMS:
-                            if dmat[ii, jj] < polar_d:
-                                polar_d = float(dmat[ii, jj])
+                        if lga["elem"] in POLAR_ATOMS and dmat[ii, jj] < polar_d:
+                            polar_d = float(dmat[ii, jj])
 
             if resseq == 12 and resname == "ASP" and polar_d <= 3.6:
                 itype = "Salt Bridge / Electrostatic (Asp12)"
             elif (resname in CHARGED_POS_RES or resname in CHARGED_NEG_RES) and polar_d <= 3.5:
-                itype = "Salt Bridge / Polar Anchor"
+                itype = "Salt Bridge / Polar Contact"
             elif polar_d <= 3.5:
-                itype = "Hydrogen Bond"
+                itype = "Hydrogen Bond (<3.5 A)"
             elif resname in AROMATIC_RES and min_d <= 4.1:
-                itype = "Pi-Stacking / Aromatic"
+                itype = "Aromatic / Pi Contact"
             else:
                 itype = "Hydrophobic / vdW"
 
             contact_rows.append({
                 "pdb_id": pdb_id,
+                "verified_allele": verified_allele,
                 "pocket_type": spec["pocket_type"],
                 "ligand_id": lig_name,
                 "kras_chain": kras_chain,
@@ -375,7 +380,6 @@ def analyze_structure(spec: dict) -> tuple[dict, list[dict], list[dict]]:
                 "interaction_type": itype,
             })
 
-    # Identify partner-protein interface contacts (for Tri-Complex 8TBK or PROTAC 8QU8)
     partner_chains = sorted({
         a["chain"] for a in atoms
         if a["rec"] == "ATOM" and a["chain"] != kras_chain and a["resname"] in STANDARD_AA
@@ -385,11 +389,9 @@ def analyze_structure(spec: dict) -> tuple[dict, list[dict], list[dict]]:
     if partner_chains:
         p_atoms = [a for a in atoms if a["rec"] == "ATOM" and a["chain"] in partner_chains and a["resname"] in STANDARD_AA]
         p_xyz = np.array([[a["x"], a["y"], a["z"]] for a in p_atoms], dtype=float)
-        # Check ligand-partner contacts
         lp_dist = np.linalg.norm(p_xyz[:, None, :] - lig_xyz[None, :, :], axis=2)
         partner_contacts = int((lp_dist.min(axis=1) <= 4.5).sum())
 
-        # Check KRAS surface lysines within 25 A of partner interface (ubiquitination zone for PROTAC)
         for (resseq, resname), r_atoms in sorted(res_map.items()):
             if resname == "LYS":
                 nz = [a for a in r_atoms if a["name"] == "NZ"] or r_atoms
@@ -398,7 +400,6 @@ def analyze_structure(spec: dict) -> tuple[dict, list[dict], list[dict]]:
                 if d_partner <= 22.0:
                     kras_lysines_near_partner.append({"lys_resseq": resseq, "min_dist_to_partner_A": round(d_partner, 2)})
 
-    # Compute PROTAC solvent-exposed exit vectors for 7RPZ (MRTX1133)
     exit_vector_rows = []
     if pdb_id == "7RPZ":
         kras_center = kras_xyz.mean(axis=0)
@@ -409,7 +410,7 @@ def analyze_structure(spec: dict) -> tuple[dict, list[dict], list[dict]]:
             crowd_6A = int((dists_to_prot <= 6.0).sum())
             crowd_8A = int((dists_to_prot <= 8.0).sum())
             radial_dist = float(np.linalg.norm(lpt - kras_center))
-            # Higher score = more solvent-exposed, lower steric crowding -> ideal PROTAC linker exit vector
+            # Geometric crowding index (purely structural, not binding-energy prediction)
             exposure_score = max(0.0, min(100.0, (1.0 - crowd_6A / 28.0) * 65.0 + min(35.0, (radial_dist - 10.0) * 3.2)))
             exit_vector_rows.append({
                 "pdb_id": pdb_id,
@@ -424,38 +425,39 @@ def analyze_structure(spec: dict) -> tuple[dict, list[dict], list[dict]]:
                 "protein_atoms_within_6A": crowd_6A,
                 "protein_atoms_within_8A": crowd_8A,
                 "radial_dist_from_core_A": round(radial_dist, 2),
-                "exit_vector_score": round(exposure_score, 1),
+                "geometric_exposure_index": round(exposure_score, 1),
             })
 
-    # Key Asp12 distance check
     asp12_row = next((c for c in contact_rows if c["resseq"] == 12), None)
     summary = {
         "pdb_id": pdb_id,
         "resolution_A": resolution,
         "title": title,
+        "verified_allele": verified_allele,
+        "allele_role": spec["allele_role"],
         "pocket_type": spec["pocket_type"],
         "modality": spec["modality"],
         "kras_chain": kras_chain,
-        "residue_12": next((rn for (rs, rn) in res_map if rs == 12), "UNK"),
+        "residue_12": res12,
         "ligand_id": lig_name,
         "ligand_heavy_atoms": len(lig_atoms),
         "contacting_kras_residues": len(contact_rows),
         "total_kras_ligand_contacts_4p5A": int(sum(c["n_heavy_contacts_4p5A"] for c in contact_rows)),
-        "asp12_min_dist_A": asp12_row["min_dist_A"] if asp12_row else None,
-        "asp12_interaction": asp12_row["interaction_type"] if asp12_row else "No direct contact (>4.5 A)",
+        "pos12_min_dist_A": asp12_row["min_dist_A"] if asp12_row else None,
+        "pos12_interaction": asp12_row["interaction_type"] if asp12_row else "No direct contact (>4.5 A)",
         "partner_chains": partner_chains,
         "partner_ligand_contact_atoms": partner_contacts,
         "kras_lysines_near_partner": kras_lysines_near_partner,
         "top_anchor_residues": [
-            f"{c['resname']}{c['resseq']} ({c['min_dist_A']} A)"
+            f"{c['resname']}{c['resseq']} ({c['min_dist_A']} A, {c['n_heavy_contacts_4p5A']} cnt)"
             for c in sorted(contact_rows, key=lambda r: (-r["n_heavy_contacts_4p5A"], r["min_dist_A"]))[:8]
         ],
     }
     return summary, contact_rows, exit_vector_rows
 
 
-def compute_resistance_matrix(all_contacts: list[dict], summaries: list[dict]) -> pd.DataFrame:
-    """Quantify structural resistance vulnerability per mutation across all 5 PDB binding modes."""
+def build_measured_contact_matrix(all_contacts: list[dict], summaries: list[dict]) -> pd.DataFrame:
+    """Pure directly measured crystallographic contact matrix (NO heuristic ddG or fold-Kd fabrication)."""
     df_c = pd.DataFrame(all_contacts)
     rows = []
     for s in summaries:
@@ -463,83 +465,73 @@ def compute_resistance_matrix(all_contacts: list[dict], summaries: list[dict]) -
         sub = df_c[df_c["pdb_id"] == pid]
         total_contacts = max(1, int(sub["n_heavy_contacts_4p5A"].sum()))
 
-        for m in RESISTANCE_MUTANTS:
+        for m in RESISTANCE_SITES:
             hit = sub[sub["resseq"] == m["resseq"]]
             if len(hit) == 0:
                 min_d = None
                 n_cnt = 0
-                contact_frac = 0.0
-                # Indirect conformational coupling only if mutation is adjacent to active contacts
-                ddg_proxy = 0.15 if m["resseq"] in (95, 96) and pid in ("7RPZ", "7T47") else 0.05
+                share = 0.0
+                tier = "No Direct Contact (>4.5 A; allosteric effects not modeled)"
             else:
                 r = hit.iloc[0]
                 min_d = float(r["min_dist_A"])
                 n_cnt = int(r["n_heavy_contacts_4p5A"])
-                contact_frac = n_cnt / total_contacts
-                # Physics-inspired empirical ddG impact proxy (kcal/mol):
-                # proportional to contact density, closeness (<3.5 A), and electrostatic/hydrophobic mismatch
-                closeness = max(0.2, (4.8 - min_d) / 1.8)
-                phys_shift = 0.65 * abs(m["delta_charge"]) + 0.28 * abs(m["delta_hydro"])
-                ddg_proxy = min(4.8, (0.35 + contact_frac * 9.5) * closeness * (0.7 + phys_shift))
-
-            # Convert ddG proxy (kcal/mol at 310 K, RT=0.616) into fold-loss in Kd/IC50 estimate
-            fold_loss = math.exp(ddg_proxy / 0.616)
-            if ddg_proxy >= 1.8:
-                severity = "Severe Resistance (>18x loss)"
-            elif ddg_proxy >= 0.85:
-                severity = "Moderate Resistance (4-18x loss)"
-            elif ddg_proxy >= 0.30:
-                severity = "Mild Impact (1.6-4x)"
-            else:
-                severity = "Spared / Bypasses Mutation"
+                share = round((n_cnt / total_contacts) * 100.0, 1)
+                if min_d <= 3.5 and n_cnt >= 15:
+                    tier = "Heavy Direct Contact (<=3.5 A, >=15 pairs)"
+                elif min_d <= 3.8 or n_cnt >= 8:
+                    tier = "Direct Pocket Contact (<=4.5 A)"
+                else:
+                    tier = "Peripheral Contact (<=4.5 A)"
 
             rows.append({
                 "pdb_id": pid,
+                "verified_allele": s["verified_allele"],
                 "pocket_type": s["pocket_type"],
                 "ligand_id": s["ligand_id"],
-                "mutation": m["mut"],
+                "site_label": m["mut"],
                 "resseq": m["resseq"],
+                "region": m["region"],
                 "min_dist_A": min_d,
                 "contacts_4p5A": n_cnt,
-                "contact_share_pct": round(contact_frac * 100, 1),
-                "est_ddG_kcal_mol": round(ddg_proxy, 2),
-                "est_fold_Kd_loss": round(min(999.0, fold_loss), 1),
-                "vulnerability_class": severity,
-                "mechanism": m["mechanism"],
+                "contact_share_pct": share,
+                "measured_contact_tier": tier,
             })
     return pd.DataFrame(rows)
 
 
 def main():
-    print("=== [01] Structural & Binding-Pocket Analysis (RCSB PDB) ===")
-    summaries = []
-    all_contacts = []
-    exit_vectors = []
+    print("=== [01] Verified Structural & Binding-Pocket Geometry (RCSB PDB) ===")
+    summaries, all_contacts, exit_vectors = [], [], []
 
     for spec in STRUCTURES:
-        print(f"  Analyzing {spec['pdb_id']} ({spec['label']})...")
+        print(f"  Analyzing {spec['pdb_id']} [{spec['allele_role']}]...")
         summary, contacts, ev = analyze_structure(spec)
         summaries.append(summary)
         all_contacts.extend(contacts)
         exit_vectors.extend(ev)
         print(
-            f"    -> Ligand={summary['ligand_id']} ({summary['ligand_heavy_atoms']} heavy atoms), "
-            f"KRAS chain={summary['kras_chain']} (pos12={summary['residue_12']}), "
-            f"Contacts={summary['contacting_kras_residues']} res / {summary['total_kras_ligand_contacts_4p5A']} atom pairs, "
-            f"Asp12 min={summary['asp12_min_dist_A']} A"
+            f"    -> Verified allele={summary['verified_allele']} (chain {summary['kras_chain']}), "
+            f"Ligand={summary['ligand_id']} ({summary['ligand_heavy_atoms']} heavy atoms), "
+            f"Contacts={summary['contacting_kras_residues']} res / {summary['total_kras_ligand_contacts_4p5A']} pairs, "
+            f"Pos12 min={summary['pos12_min_dist_A']} A"
         )
 
-    res_df = compute_resistance_matrix(all_contacts, summaries)
-    ev_df = pd.DataFrame(exit_vectors).sort_values("exit_vector_score", ascending=False)
+    contact_mat = build_measured_contact_matrix(all_contacts, summaries)
+    ev_df = pd.DataFrame(exit_vectors).sort_values("geometric_exposure_index", ascending=False)
 
     (DATA_DIR / "structural_summary.json").write_text(json.dumps(summaries, indent=2), encoding="utf-8")
     pd.DataFrame(all_contacts).to_csv(DATA_DIR / "pocket_contacts.csv", index=False)
-    res_df.to_csv(DATA_DIR / "resistance_vulnerability_matrix.csv", index=False)
+    contact_mat.to_csv(DATA_DIR / "resistance_contact_matrix.csv", index=False)
     ev_df.to_csv(DATA_DIR / "protac_exit_vectors_7rpz.csv", index=False)
 
-    print(f"  Saved structural_summary.json, pocket_contacts.csv ({len(all_contacts)} rows), "
-          f"resistance_vulnerability_matrix.csv ({len(res_df)} rows), "
-          f"protac_exit_vectors_7rpz.csv ({len(ev_df)} rows).")
+    # Remove deprecated heuristic ddG file if it exists
+    old_file = DATA_DIR / "resistance_vulnerability_matrix.csv"
+    if old_file.exists():
+        old_file.unlink()
+
+    print(f"  Saved structural_summary.json (6 structures), pocket_contacts.csv ({len(all_contacts)} rows), "
+          f"resistance_contact_matrix.csv ({len(contact_mat)} rows), protac_exit_vectors_7rpz.csv ({len(ev_df)} rows).")
 
 
 if __name__ == "__main__":

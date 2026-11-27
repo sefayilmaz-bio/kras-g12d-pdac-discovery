@@ -1,171 +1,191 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" width="1120" height="500" role="img" aria-label="KRAS G12D Resistance Mutation Vulnerability &amp; Pocket Anchor Contacts">
-  <title>KRAS G12D Resistance Mutation Vulnerability &amp; Pocket Anchor Contacts</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 540" width="1140" height="540" role="img" aria-label="Measured Crystallographic Heavy-Atom Contacts Across 6 KRAS Structures">
+  <title>Measured Crystallographic Heavy-Atom Contacts Across 6 KRAS Structures</title>
   <defs>
     <style>
-      .t-title { font: 700 17px Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #0F172A; }
-      .t-sub { font: 400 11.5px Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #475569; }
-      .t-sec { font: 700 13px Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #1E293B; }
-      .t-lbl { font: 500 11px Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #334155; }
-      .t-sm { font: 500 9.8px Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #475569; }
-      .t-mono { font: 600 10.5px 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace; fill: #0F172A; }
-      .t-mono-w { font: 700 10px 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace; fill: #FFFFFF; }
+      .t-title { font: 700 16.5px Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #0F172A; }
+      .t-sub { font: 400 11px Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #475569; }
+      .t-sec { font: 700 12.5px Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #1E293B; }
+      .t-lbl { font: 500 10.5px Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #334155; }
+      .t-sm { font: 500 9.6px Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #475569; }
+      .t-mono { font: 600 10.2px 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace; fill: #0F172A; }
       .t-ax { font: 600 11px Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #334155; }
     </style>
   </defs>
-  <rect x="0" y="0" width="1120" height="500" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
-  <text x="28" y="34" class="t-title">Fig 1. Structural Resistance Vulnerability Across 5 KRAS Binding Modes (RCSB PDB)</text>
-  <text x="28" y="53" class="t-sub">Left: Physics-based ΔΔG proxy (kcal/mol) &amp; fold Kd loss derived from experimental heavy-atom contacts (≤4.5 Å). Right: Top contacting KRAS residues per pocket.</text>
-  <text x="28" y="88" class="t-sec">A. Resistance Mutation ΔΔG Heatmap (kcal/mol · Fold Loss)</text>
-  <text x="267.0" y="98" text-anchor="middle" class="t-mono">Y96D</text>
-  <text x="331.0" y="98" text-anchor="middle" class="t-mono">H95D</text>
-  <text x="395.0" y="98" text-anchor="middle" class="t-mono">R68S</text>
-  <text x="459.0" y="98" text-anchor="middle" class="t-mono">H95Q</text>
-  <text x="523.0" y="98" text-anchor="middle" class="t-mono">Q99L</text>
-  <text x="587.0" y="98" text-anchor="middle" class="t-mono">D12V</text>
-  <text x="225" y="139.0" text-anchor="end" class="t-lbl">7RPZ · Switch-II OFF (MRTX1133)</text>
-  <rect x="237" y="110" width="60" height="50" rx="6" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1"/>
-  <text x="267.0" y="131" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#FFFFFF">+2.40</text>
-  <text x="267.0" y="147" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#FFFFFF" opacity="0.92">49x</text>
-  <rect x="301" y="110" width="60" height="50" rx="6" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1"/>
-  <text x="331.0" y="131" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#FFFFFF">+2.55</text>
-  <text x="331.0" y="147" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#FFFFFF" opacity="0.92">63x</text>
-  <rect x="365" y="110" width="60" height="50" rx="6" fill="#EA580C" stroke="#FFFFFF" stroke-width="1"/>
-  <text x="395.0" y="131" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#FFFFFF">+1.63</text>
-  <text x="395.0" y="147" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#FFFFFF" opacity="0.92">14x</text>
-  <rect x="429" y="110" width="60" height="50" rx="6" fill="#EA580C" stroke="#FFFFFF" stroke-width="1"/>
-  <text x="459.0" y="131" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#FFFFFF">+1.37</text>
-  <text x="459.0" y="147" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#FFFFFF" opacity="0.92">9.2x</text>
-  <rect x="493" y="110" width="60" height="50" rx="6" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1"/>
-  <text x="523.0" y="131" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#0F172A">+0.91</text>
-  <text x="523.0" y="147" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#0F172A" opacity="0.92">4.4x</text>
-  <rect x="557" y="110" width="60" height="50" rx="6" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1"/>
-  <text x="587.0" y="131" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#FFFFFF">+2.52</text>
-  <text x="587.0" y="147" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#FFFFFF" opacity="0.92">60x</text>
-  <text x="225" y="193.0" text-anchor="end" class="t-lbl">7T47 · Switch-II ON (MRTX1133)</text>
-  <rect x="237" y="164" width="60" height="50" rx="6" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1"/>
-  <text x="267.0" y="185" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#FFFFFF">+2.37</text>
-  <text x="267.0" y="201" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#FFFFFF" opacity="0.92">47x</text>
-  <rect x="301" y="164" width="60" height="50" rx="6" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1"/>
-  <text x="331.0" y="185" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#FFFFFF">+2.37</text>
-  <text x="331.0" y="201" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#FFFFFF" opacity="0.92">47x</text>
-  <rect x="365" y="164" width="60" height="50" rx="6" fill="#EA580C" stroke="#FFFFFF" stroke-width="1"/>
-  <text x="395.0" y="185" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#FFFFFF">+1.60</text>
-  <text x="395.0" y="201" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#FFFFFF" opacity="0.92">14x</text>
-  <rect x="429" y="164" width="60" height="50" rx="6" fill="#EA580C" stroke="#FFFFFF" stroke-width="1"/>
-  <text x="459.0" y="185" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#FFFFFF">+1.27</text>
-  <text x="459.0" y="201" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#FFFFFF" opacity="0.92">7.8x</text>
-  <rect x="493" y="164" width="60" height="50" rx="6" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1"/>
-  <text x="523.0" y="185" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#0F172A">+1.05</text>
-  <text x="523.0" y="201" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#0F172A" opacity="0.92">5.5x</text>
-  <rect x="557" y="164" width="60" height="50" rx="6" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1"/>
-  <text x="587.0" y="185" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#FFFFFF">+2.43</text>
-  <text x="587.0" y="201" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#FFFFFF" opacity="0.92">52x</text>
-  <text x="225" y="247.0" text-anchor="end" class="t-lbl">8QU8 · VHL PROTAC (ACBI3)</text>
-  <rect x="237" y="218" width="60" height="50" rx="6" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1"/>
-  <text x="267.0" y="239" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#FFFFFF">+2.62</text>
-  <text x="267.0" y="255" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#FFFFFF" opacity="0.92">70x</text>
-  <rect x="301" y="218" width="60" height="50" rx="6" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1"/>
-  <text x="331.0" y="239" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#FFFFFF">+2.25</text>
-  <text x="331.0" y="255" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#FFFFFF" opacity="0.92">38x</text>
-  <rect x="365" y="218" width="60" height="50" rx="6" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1"/>
-  <text x="395.0" y="239" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#0F172A">+1.07</text>
-  <text x="395.0" y="255" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#0F172A" opacity="0.92">5.7x</text>
-  <rect x="429" y="218" width="60" height="50" rx="6" fill="#EA580C" stroke="#FFFFFF" stroke-width="1"/>
-  <text x="459.0" y="239" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#FFFFFF">+1.20</text>
-  <text x="459.0" y="255" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#FFFFFF" opacity="0.92">7.0x</text>
-  <rect x="493" y="218" width="60" height="50" rx="6" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1"/>
-  <text x="523.0" y="239" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#FFFFFF">+2.58</text>
-  <text x="523.0" y="255" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#FFFFFF" opacity="0.92">65x</text>
-  <rect x="557" y="218" width="60" height="50" rx="6" fill="#DCFCE7" stroke="#FFFFFF" stroke-width="1"/>
-  <text x="587.0" y="239" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#166534">+0.05</text>
-  <text x="587.0" y="255" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#166534" opacity="0.92">1.1x</text>
-  <text x="225" y="301.0" text-anchor="end" class="t-lbl">6GJ8 · Switch-I/II Groove (BI-2852)</text>
-  <rect x="237" y="272" width="60" height="50" rx="6" fill="#DCFCE7" stroke="#FFFFFF" stroke-width="1"/>
-  <text x="267.0" y="293" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#166534">+0.05</text>
-  <text x="267.0" y="309" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#166534" opacity="0.92">1.1x</text>
-  <rect x="301" y="272" width="60" height="50" rx="6" fill="#DCFCE7" stroke="#FFFFFF" stroke-width="1"/>
-  <text x="331.0" y="293" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#166534">+0.05</text>
-  <text x="331.0" y="309" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#166534" opacity="0.92">1.1x</text>
-  <rect x="365" y="272" width="60" height="50" rx="6" fill="#DCFCE7" stroke="#FFFFFF" stroke-width="1"/>
-  <text x="395.0" y="293" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#166534">+0.05</text>
-  <text x="395.0" y="309" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#166534" opacity="0.92">1.1x</text>
-  <rect x="429" y="272" width="60" height="50" rx="6" fill="#DCFCE7" stroke="#FFFFFF" stroke-width="1"/>
-  <text x="459.0" y="293" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#166534">+0.05</text>
-  <text x="459.0" y="309" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#166534" opacity="0.92">1.1x</text>
-  <rect x="493" y="272" width="60" height="50" rx="6" fill="#DCFCE7" stroke="#FFFFFF" stroke-width="1"/>
-  <text x="523.0" y="293" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#166534">+0.05</text>
-  <text x="523.0" y="309" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#166534" opacity="0.92">1.1x</text>
-  <rect x="557" y="272" width="60" height="50" rx="6" fill="#DCFCE7" stroke="#FFFFFF" stroke-width="1"/>
-  <text x="587.0" y="293" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#166534">+0.05</text>
-  <text x="587.0" y="309" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#166534" opacity="0.92">1.1x</text>
-  <text x="225" y="355.0" text-anchor="end" class="t-lbl">8TBK · CypA Tri-Complex (RMC-7977)</text>
-  <rect x="237" y="326" width="60" height="50" rx="6" fill="#DCFCE7" stroke="#FFFFFF" stroke-width="1"/>
-  <text x="267.0" y="347" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#166534">+0.05</text>
-  <text x="267.0" y="363" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#166534" opacity="0.92">1.1x</text>
-  <rect x="301" y="326" width="60" height="50" rx="6" fill="#DCFCE7" stroke="#FFFFFF" stroke-width="1"/>
-  <text x="331.0" y="347" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#166534">+0.05</text>
-  <text x="331.0" y="363" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#166534" opacity="0.92">1.1x</text>
-  <rect x="365" y="326" width="60" height="50" rx="6" fill="#DCFCE7" stroke="#FFFFFF" stroke-width="1"/>
-  <text x="395.0" y="347" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#166534">+0.05</text>
-  <text x="395.0" y="363" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#166534" opacity="0.92">1.1x</text>
-  <rect x="429" y="326" width="60" height="50" rx="6" fill="#DCFCE7" stroke="#FFFFFF" stroke-width="1"/>
-  <text x="459.0" y="347" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#166534">+0.05</text>
-  <text x="459.0" y="363" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#166534" opacity="0.92">1.1x</text>
-  <rect x="493" y="326" width="60" height="50" rx="6" fill="#DCFCE7" stroke="#FFFFFF" stroke-width="1"/>
-  <text x="523.0" y="347" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#166534">+0.05</text>
-  <text x="523.0" y="363" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#166534" opacity="0.92">1.1x</text>
-  <rect x="557" y="326" width="60" height="50" rx="6" fill="#DCFCE7" stroke="#FFFFFF" stroke-width="1"/>
-  <text x="587.0" y="347" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#166534">+0.05</text>
-  <text x="587.0" y="363" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#166534" opacity="0.92">1.1x</text>
-  <rect x="28" y="394" width="14" height="14" rx="3" fill="#B91C1C" stroke="#CBD5E1"/>
-  <text x="48" y="405" class="t-sm">Severe (&gt;18× loss)</text>
-  <rect x="176" y="394" width="14" height="14" rx="3" fill="#EA580C" stroke="#CBD5E1"/>
-  <text x="196" y="405" class="t-sm">Moderate-High (8–18×)</text>
-  <rect x="324" y="394" width="14" height="14" rx="3" fill="#F59E0B" stroke="#CBD5E1"/>
-  <text x="344" y="405" class="t-sm">Moderate (4–8×)</text>
-  <rect x="472" y="394" width="14" height="14" rx="3" fill="#DCFCE7" stroke="#CBD5E1"/>
-  <text x="492" y="405" class="t-sm">Spared / Bypasses (1.1×)</text>
-  <rect x="28" y="422" width="590" height="44" rx="8" fill="#F0FDF4" stroke="#86EFAC"/>
-  <text x="40" y="441" class="t-lbl" fill="#166534">Key Structural Finding: 7RPZ/7T47 (MRTX1133) &amp; 8QU8 (ACBI3 PROTAC) suffer 14–70× loss on Y96D/H95D/Q99L,</text>
-  <text x="40" y="456" class="t-lbl" fill="#166534">whereas 6GJ8 (Switch-I/II Groove) &amp; 8TBK (CypA Tri-Complex) make 0 contacts with Y96/R68/H95/Q99 → SPARED.</text>
-  <text x="655" y="88" class="t-sec">B. Orthogonal Pocket Anchors (Heavy-Atom Contacts ≤4.5 Å)</text>
-  <text x="655" y="116" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" fill="#0F766E">Switch-II (7RPZ · MRTX1133)</text>
-  <text x="717" y="137" text-anchor="end" class="t-mono">GLU62</text>
-  <rect x="725" y="126" width="225.0" height="15" rx="3" fill="#0F766E" opacity="0.86"/>
-  <text x="956.0" y="137" class="t-sm">55 contacts (2.85 Å)</text>
-  <text x="717" y="159" text-anchor="end" class="t-mono">TYR64</text>
-  <rect x="725" y="148" width="176.8" height="15" rx="3" fill="#0F766E" opacity="0.86"/>
-  <text x="907.8" y="159" class="t-sm">33 contacts (3.26 Å)</text>
-  <text x="717" y="181" text-anchor="end" class="t-mono">TYR96</text>
-  <rect x="725" y="170" width="155.4" height="15" rx="3" fill="#0F766E" opacity="0.86"/>
-  <text x="886.4" y="181" class="t-sm">29 contacts (3.29 Å)</text>
-  <text x="717" y="203" text-anchor="end" class="t-mono">HIS95</text>
-  <rect x="725" y="192" width="150.0" height="15" rx="3" fill="#0F766E" opacity="0.86"/>
-  <text x="881.0" y="203" class="t-sm">28 contacts (2.83 Å)</text>
-  <text x="655" y="236" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" fill="#2563EB">Switch-I/II Groove (6GJ8 · BI-2852)</text>
-  <text x="717" y="257" text-anchor="end" class="t-mono">LYS5</text>
-  <rect x="725" y="246" width="144.6" height="15" rx="3" fill="#2563EB" opacity="0.86"/>
-  <text x="875.6" y="257" class="t-sm">27 contacts (3.68 Å)</text>
-  <text x="717" y="279" text-anchor="end" class="t-mono">LEU56</text>
-  <rect x="725" y="268" width="133.9" height="15" rx="3" fill="#2563EB" opacity="0.86"/>
-  <text x="864.9" y="279" class="t-sm">25 contacts (3.61 Å)</text>
-  <text x="717" y="301" text-anchor="end" class="t-mono">ASP54</text>
-  <rect x="725" y="290" width="123.2" height="15" rx="3" fill="#2563EB" opacity="0.86"/>
-  <text x="854.2" y="301" class="t-sm">23 contacts (2.75 Å)</text>
-  <text x="717" y="323" text-anchor="end" class="t-mono">THR74</text>
-  <rect x="725" y="312" width="101.8" height="15" rx="3" fill="#2563EB" opacity="0.86"/>
-  <text x="832.8" y="323" class="t-sm">19 contacts (3.47 Å)</text>
-  <text x="655" y="356" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" fill="#7C3AED">CypA Tri-Complex (8TBK · RMC-7977)</text>
-  <text x="717" y="377" text-anchor="end" class="t-mono">TYR64</text>
-  <rect x="725" y="366" width="214.3" height="15" rx="3" fill="#7C3AED" opacity="0.86"/>
-  <text x="945.3" y="377" class="t-sm">40 contacts (3.40 Å)</text>
-  <text x="717" y="399" text-anchor="end" class="t-mono">ILE36</text>
-  <rect x="725" y="388" width="139.3" height="15" rx="3" fill="#7C3AED" opacity="0.86"/>
-  <text x="870.3" y="399" class="t-sm">26 contacts (3.38 Å)</text>
-  <text x="717" y="421" text-anchor="end" class="t-mono">PRO34</text>
-  <rect x="725" y="410" width="85.7" height="15" rx="3" fill="#7C3AED" opacity="0.86"/>
-  <text x="816.7" y="421" class="t-sm">16 contacts (3.53 Å)</text>
-  <text x="717" y="443" text-anchor="end" class="t-mono">GLN61</text>
-  <rect x="725" y="432" width="80.4" height="15" rx="3" fill="#7C3AED" opacity="0.86"/>
-  <text x="811.4" y="443" class="t-sm">15 contacts (3.38 Å)</text>
+  <rect x="0" y="0" width="1140" height="540" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="28" y="34" class="t-title">Fig 1. Directly Measured Crystallographic Contacts (≤4.5 Å) Across 6 Verified KRAS Structures</text>
+  <text x="28" y="53" class="t-sub">Pure geometric contact counts &amp; min Å distances from RCSB PDB (no heuristic ΔΔG fabrication). Alleles verified at Pos 12; allosteric effects not modeled.</text>
+  <text x="28" y="84" class="t-sec">A. Measured Heavy-Atom Contacts (≤4.5 Å) &amp; Min Distance (Å)</text>
+  <text x="293.0" y="94" text-anchor="middle" class="t-mono">Y96D</text>
+  <text x="355.0" y="94" text-anchor="middle" class="t-mono">H95D/Q</text>
+  <text x="417.0" y="94" text-anchor="middle" class="t-mono">R68S</text>
+  <text x="479.0" y="94" text-anchor="middle" class="t-mono">Q99L</text>
+  <text x="541.0" y="94" text-anchor="middle" class="t-mono">D12V</text>
+  <text x="603.0" y="94" text-anchor="middle" class="t-mono">Y64</text>
+  <text x="252" y="133.0" text-anchor="end" class="t-lbl">7RPZ [G12D] · Switch-II OFF (MRTX1133)</text>
+  <rect x="264" y="106" width="58" height="46" rx="6" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="293.0" y="125" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" fill="#FFFFFF">29 cnt</text>
+  <text x="293.0" y="140" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9" fill="#FFFFFF" opacity="0.92">3.29 Å</text>
+  <rect x="326" y="106" width="58" height="46" rx="6" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="355.0" y="125" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" fill="#FFFFFF">28 cnt</text>
+  <text x="355.0" y="140" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9" fill="#FFFFFF" opacity="0.92">2.83 Å</text>
+  <rect x="388" y="106" width="58" height="46" rx="6" fill="#EA580C" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="417.0" y="125" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" fill="#FFFFFF">23 cnt</text>
+  <text x="417.0" y="140" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9" fill="#FFFFFF" opacity="0.92">3.01 Å</text>
+  <rect x="450" y="106" width="58" height="46" rx="6" fill="#EA580C" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="479.0" y="125" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" fill="#FFFFFF">15 cnt</text>
+  <text x="479.0" y="140" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9" fill="#FFFFFF" opacity="0.92">3.46 Å</text>
+  <rect x="512" y="106" width="58" height="46" rx="6" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="541.0" y="125" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" fill="#FFFFFF">15 cnt</text>
+  <text x="541.0" y="140" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9" fill="#FFFFFF" opacity="0.92">2.70 Å</text>
+  <rect x="574" y="106" width="58" height="46" rx="6" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="603.0" y="125" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" fill="#FFFFFF">33 cnt</text>
+  <text x="603.0" y="140" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9" fill="#FFFFFF" opacity="0.92">3.26 Å</text>
+  <text x="252" y="183.0" text-anchor="end" class="t-lbl">7T47 [G12D] · Switch-II ON (MRTX1133)</text>
+  <rect x="264" y="156" width="58" height="46" rx="6" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="293.0" y="175" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" fill="#FFFFFF">29 cnt</text>
+  <text x="293.0" y="190" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9" fill="#FFFFFF" opacity="0.92">3.27 Å</text>
+  <rect x="326" y="156" width="58" height="46" rx="6" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="355.0" y="175" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" fill="#FFFFFF">27 cnt</text>
+  <text x="355.0" y="190" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9" fill="#FFFFFF" opacity="0.92">2.88 Å</text>
+  <rect x="388" y="156" width="58" height="46" rx="6" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="417.0" y="175" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" fill="#FFFFFF">22 cnt</text>
+  <text x="417.0" y="190" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9" fill="#FFFFFF" opacity="0.92">2.95 Å</text>
+  <rect x="450" y="156" width="58" height="46" rx="6" fill="#EA580C" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="479.0" y="175" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" fill="#FFFFFF">20 cnt</text>
+  <text x="479.0" y="190" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9" fill="#FFFFFF" opacity="0.92">3.48 Å</text>
+  <rect x="512" y="156" width="58" height="46" rx="6" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="541.0" y="175" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" fill="#FFFFFF">15 cnt</text>
+  <text x="541.0" y="190" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9" fill="#FFFFFF" opacity="0.92">2.73 Å</text>
+  <rect x="574" y="156" width="58" height="46" rx="6" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="603.0" y="175" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" fill="#FFFFFF">35 cnt</text>
+  <text x="603.0" y="190" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9" fill="#FFFFFF" opacity="0.92">3.09 Å</text>
+  <text x="252" y="233.0" text-anchor="end" class="t-lbl">8QVU [G12D] · VHL PROTAC (ACBI3 2.24Å)</text>
+  <rect x="264" y="206" width="58" height="46" rx="6" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="293.0" y="225" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" fill="#FFFFFF">32 cnt</text>
+  <text x="293.0" y="240" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9" fill="#FFFFFF" opacity="0.92">3.40 Å</text>
+  <rect x="326" y="206" width="58" height="46" rx="6" fill="#EA580C" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="355.0" y="225" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" fill="#FFFFFF">24 cnt</text>
+  <text x="355.0" y="240" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9" fill="#FFFFFF" opacity="0.92">3.34 Å</text>
+  <rect x="388" y="206" width="58" height="46" rx="6" fill="#FDE68A" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="417.0" y="225" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" fill="#78350F">10 cnt</text>
+  <text x="417.0" y="240" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9" fill="#78350F" opacity="0.92">3.31 Å</text>
+  <rect x="450" y="206" width="58" height="46" rx="6" fill="#EA580C" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="479.0" y="225" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" fill="#FFFFFF">14 cnt</text>
+  <text x="479.0" y="240" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9" fill="#FFFFFF" opacity="0.92">3.31 Å</text>
+  <rect x="512" y="206" width="58" height="46" rx="6" fill="#F1F5F9" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="541.0" y="225" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" fill="#64748B">0</text>
+  <text x="541.0" y="240" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9" fill="#64748B" opacity="0.92">>4.5 Å</text>
+  <rect x="574" y="206" width="58" height="46" rx="6" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="603.0" y="225" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" fill="#FFFFFF">33 cnt</text>
+  <text x="603.0" y="240" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9" fill="#FFFFFF" opacity="0.92">3.25 Å</text>
+  <text x="252" y="283.0" text-anchor="end" class="t-lbl">8QU8 [G12V Ref] · Cul2 Cryo-EM (ACBI3)</text>
+  <rect x="264" y="256" width="58" height="46" rx="6" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="293.0" y="275" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" fill="#FFFFFF">26 cnt</text>
+  <text x="293.0" y="290" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9" fill="#FFFFFF" opacity="0.92">3.41 Å</text>
+  <rect x="326" y="256" width="58" height="46" rx="6" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="355.0" y="275" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" fill="#FFFFFF">17 cnt</text>
+  <text x="355.0" y="290" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9" fill="#FFFFFF" opacity="0.92">2.86 Å</text>
+  <rect x="388" y="256" width="58" height="46" rx="6" fill="#EA580C" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="417.0" y="275" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" fill="#FFFFFF">13 cnt</text>
+  <text x="417.0" y="290" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9" fill="#FFFFFF" opacity="0.92">3.43 Å</text>
+  <rect x="450" y="256" width="58" height="46" rx="6" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="479.0" y="275" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" fill="#FFFFFF">27 cnt</text>
+  <text x="479.0" y="290" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9" fill="#FFFFFF" opacity="0.92">2.79 Å</text>
+  <rect x="512" y="256" width="58" height="46" rx="6" fill="#F1F5F9" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="541.0" y="275" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" fill="#64748B">0</text>
+  <text x="541.0" y="290" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9" fill="#64748B" opacity="0.92">>4.5 Å</text>
+  <rect x="574" y="256" width="58" height="46" rx="6" fill="#EA580C" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="603.0" y="275" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" fill="#FFFFFF">15 cnt</text>
+  <text x="603.0" y="290" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9" fill="#FFFFFF" opacity="0.92">3.63 Å</text>
+  <text x="252" y="333.0" text-anchor="end" class="t-lbl">6GJ8 [G12D] · Switch-I/II Groove (BI-2852)</text>
+  <rect x="264" y="306" width="58" height="46" rx="6" fill="#F1F5F9" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="293.0" y="325" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" fill="#64748B">0</text>
+  <text x="293.0" y="340" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9" fill="#64748B" opacity="0.92">>4.5 Å</text>
+  <rect x="326" y="306" width="58" height="46" rx="6" fill="#F1F5F9" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="355.0" y="325" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" fill="#64748B">0</text>
+  <text x="355.0" y="340" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9" fill="#64748B" opacity="0.92">>4.5 Å</text>
+  <rect x="388" y="306" width="58" height="46" rx="6" fill="#F1F5F9" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="417.0" y="325" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" fill="#64748B">0</text>
+  <text x="417.0" y="340" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9" fill="#64748B" opacity="0.92">>4.5 Å</text>
+  <rect x="450" y="306" width="58" height="46" rx="6" fill="#F1F5F9" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="479.0" y="325" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" fill="#64748B">0</text>
+  <text x="479.0" y="340" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9" fill="#64748B" opacity="0.92">>4.5 Å</text>
+  <rect x="512" y="306" width="58" height="46" rx="6" fill="#F1F5F9" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="541.0" y="325" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" fill="#64748B">0</text>
+  <text x="541.0" y="340" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9" fill="#64748B" opacity="0.92">>4.5 Å</text>
+  <rect x="574" y="306" width="58" height="46" rx="6" fill="#F1F5F9" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="603.0" y="325" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" fill="#64748B">0</text>
+  <text x="603.0" y="340" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9" fill="#64748B" opacity="0.92">>4.5 Å</text>
+  <text x="252" y="383.0" text-anchor="end" class="t-lbl">8TBK [G12C Proxy] · CypA Glue (RMC-7977)</text>
+  <rect x="264" y="356" width="58" height="46" rx="6" fill="#F1F5F9" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="293.0" y="375" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" fill="#64748B">0</text>
+  <text x="293.0" y="390" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9" fill="#64748B" opacity="0.92">>4.5 Å</text>
+  <rect x="326" y="356" width="58" height="46" rx="6" fill="#F1F5F9" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="355.0" y="375" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" fill="#64748B">0</text>
+  <text x="355.0" y="390" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9" fill="#64748B" opacity="0.92">>4.5 Å</text>
+  <rect x="388" y="356" width="58" height="46" rx="6" fill="#F1F5F9" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="417.0" y="375" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" fill="#64748B">0</text>
+  <text x="417.0" y="390" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9" fill="#64748B" opacity="0.92">>4.5 Å</text>
+  <rect x="450" y="356" width="58" height="46" rx="6" fill="#F1F5F9" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="479.0" y="375" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" fill="#64748B">0</text>
+  <text x="479.0" y="390" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9" fill="#64748B" opacity="0.92">>4.5 Å</text>
+  <rect x="512" y="356" width="58" height="46" rx="6" fill="#F1F5F9" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="541.0" y="375" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" fill="#64748B">0</text>
+  <text x="541.0" y="390" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9" fill="#64748B" opacity="0.92">>4.5 Å</text>
+  <rect x="574" y="356" width="58" height="46" rx="6" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="603.0" y="375" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" fill="#FFFFFF">40 cnt</text>
+  <text x="603.0" y="390" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9" fill="#FFFFFF" opacity="0.92">3.40 Å</text>
+  <rect x="28" y="418" width="13" height="13" rx="3" fill="#B91C1C" stroke="#CBD5E1"/>
+  <text x="46" y="429" class="t-sm">Dense Contact (≥25 pairs or ≤3.0 Å)</text>
+  <rect x="206" y="418" width="13" height="13" rx="3" fill="#EA580C" stroke="#CBD5E1"/>
+  <text x="224" y="429" class="t-sm">Moderate Contact (12–24 pairs)</text>
+  <rect x="358" y="418" width="13" height="13" rx="3" fill="#FDE68A" stroke="#CBD5E1"/>
+  <text x="376" y="429" class="t-sm">Light Contact (1–11 pairs)</text>
+  <rect x="496" y="418" width="13" height="13" rx="3" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="514" y="429" class="t-sm">No Direct Contact (&gt;4.5 Å)</text>
+  <rect x="28" y="446" width="606" height="58" rx="8" fill="#FFFBEB" stroke="#FCD34D"/>
+  <text x="40" y="464" class="t-lbl" fill="#92400E">Caveat: "0 direct contacts" is a steric observation ONLY — not proof of resistance immunity.</text>
+  <text x="40" y="480" class="t-sm" fill="#92400E">Allosteric shifts can still disrupt binding, and 8TBK relies heavily on Y64 (40 contacts, 33.9% share)</text>
+  <text x="40" y="494" class="t-sm" fill="#92400E">plus CypA (PPIA) contacts. 8QVU confirms true G12D+ACBI3 still packs against Y96 (32) &amp; H95 (24).</text>
+  <text x="668" y="84" class="t-sec">B. Top Experimental Anchor Residues (≤4.5 Å)</text>
+  <text x="668" y="114" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="700" fill="#0F766E">7RPZ [G12D] · Switch-II (MRTX1133)</text>
+  <text x="728" y="132" text-anchor="end" class="t-mono">GLU62</text>
+  <rect x="736" y="122" width="211.2" height="14" rx="3" fill="#0F766E" opacity="0.86"/>
+  <text x="953.2" y="132" class="t-sm">55 pairs (2.85 Å)</text>
+  <text x="728" y="153" text-anchor="end" class="t-mono">TYR64</text>
+  <rect x="736" y="143" width="126.7" height="14" rx="3" fill="#0F766E" opacity="0.86"/>
+  <text x="868.7" y="153" class="t-sm">33 pairs (3.26 Å)</text>
+  <text x="728" y="174" text-anchor="end" class="t-mono">TYR96</text>
+  <rect x="736" y="164" width="111.3" height="14" rx="3" fill="#0F766E" opacity="0.86"/>
+  <text x="853.3" y="174" class="t-sm">29 pairs (3.29 Å)</text>
+  <text x="668" y="207" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="700" fill="#7C3AED">8QVU [G12D] · VHL PROTAC (ACBI3)</text>
+  <text x="728" y="225" text-anchor="end" class="t-mono">GLU62</text>
+  <rect x="736" y="215" width="176.6" height="14" rx="3" fill="#7C3AED" opacity="0.86"/>
+  <text x="918.6" y="225" class="t-sm">46 pairs (2.96 Å)</text>
+  <text x="728" y="246" text-anchor="end" class="t-mono">TYR64</text>
+  <rect x="736" y="236" width="126.7" height="14" rx="3" fill="#7C3AED" opacity="0.86"/>
+  <text x="868.7" y="246" class="t-sm">33 pairs (3.25 Å)</text>
+  <text x="728" y="267" text-anchor="end" class="t-mono">TYR96</text>
+  <rect x="736" y="257" width="122.9" height="14" rx="3" fill="#7C3AED" opacity="0.86"/>
+  <text x="864.9" y="267" class="t-sm">32 pairs (3.40 Å)</text>
+  <text x="668" y="300" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="700" fill="#2563EB">6GJ8 [G12D] · Switch-I/II Groove (BI-2852)</text>
+  <text x="728" y="318" text-anchor="end" class="t-mono">LYS5</text>
+  <rect x="736" y="308" width="103.7" height="14" rx="3" fill="#2563EB" opacity="0.86"/>
+  <text x="845.7" y="318" class="t-sm">27 pairs (3.68 Å)</text>
+  <text x="728" y="339" text-anchor="end" class="t-mono">LEU56</text>
+  <rect x="736" y="329" width="96.0" height="14" rx="3" fill="#2563EB" opacity="0.86"/>
+  <text x="838.0" y="339" class="t-sm">25 pairs (3.61 Å)</text>
+  <text x="728" y="360" text-anchor="end" class="t-mono">ASP54</text>
+  <rect x="736" y="350" width="88.3" height="14" rx="3" fill="#2563EB" opacity="0.86"/>
+  <text x="830.3" y="360" class="t-sm">23 pairs (2.75 Å)</text>
+  <text x="668" y="393" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="700" fill="#BE123C">8TBK [G12C Proxy] · CypA Glue (RMC-7977)</text>
+  <text x="728" y="411" text-anchor="end" class="t-mono">TYR64</text>
+  <rect x="736" y="401" width="153.6" height="14" rx="3" fill="#BE123C" opacity="0.86"/>
+  <text x="895.6" y="411" class="t-sm">40 pairs (3.40 Å)</text>
+  <text x="728" y="432" text-anchor="end" class="t-mono">ILE36</text>
+  <rect x="736" y="422" width="99.8" height="14" rx="3" fill="#BE123C" opacity="0.86"/>
+  <text x="841.8" y="432" class="t-sm">26 pairs (3.38 Å)</text>
+  <text x="728" y="453" text-anchor="end" class="t-mono">PRO34</text>
+  <rect x="736" y="443" width="61.4" height="14" rx="3" fill="#BE123C" opacity="0.86"/>
+  <text x="803.4" y="453" class="t-sm">16 pairs (3.53 Å)</text>
 </svg>

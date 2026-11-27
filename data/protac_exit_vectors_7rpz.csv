@@ -1,4 +1,4 @@
-pdb_id,ligand_id,atom_index,atom_name,element,x,y,z,min_protein_dist_A,protein_atoms_within_6A,protein_atoms_within_8A,radial_dist_from_core_A,exit_vector_score
+pdb_id,ligand_id,atom_index,atom_name,element,x,y,z,min_protein_dist_A,protein_atoms_within_6A,protein_atoms_within_8A,radial_dist_from_core_A,geometric_exposure_index
 7RPZ,6IC,29,C29,C,6.32,10.281,-23.711,3.28,5,23,18.49,80.6
 7RPZ,6IC,30,C30,C,7.417,9.434,-23.098,3.51,6,24,18.17,77.2
 7RPZ,6IC,31,C31,C,6.873,9.093,-21.658,4.14,10,36,16.84,63.7

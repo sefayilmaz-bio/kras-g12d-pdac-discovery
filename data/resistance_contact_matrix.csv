@@ -1,0 +1,37 @@
+pdb_id,verified_allele,pocket_type,ligand_id,site_label,resseq,region,min_dist_A,contacts_4p5A,contact_share_pct,measured_contact_tier
+7RPZ,G12D,Switch-II Pocket (OFF-state),6IC,Y96D,96,Switch-II / alpha-3,3.29,29,9.7,"Heavy Direct Contact (<=3.5 A, >=15 pairs)"
+7RPZ,G12D,Switch-II Pocket (OFF-state),6IC,H95D/Q,95,Switch-II / alpha-3,2.83,28,9.4,"Heavy Direct Contact (<=3.5 A, >=15 pairs)"
+7RPZ,G12D,Switch-II Pocket (OFF-state),6IC,R68S,68,Switch-II rim,3.01,23,7.7,"Heavy Direct Contact (<=3.5 A, >=15 pairs)"
+7RPZ,G12D,Switch-II Pocket (OFF-state),6IC,Q99L,99,Switch-II base,3.46,15,5.0,"Heavy Direct Contact (<=3.5 A, >=15 pairs)"
+7RPZ,G12D,Switch-II Pocket (OFF-state),6IC,D12V,12,P-loop (Allele),2.7,15,5.0,"Heavy Direct Contact (<=3.5 A, >=15 pairs)"
+7RPZ,G12D,Switch-II Pocket (OFF-state),6IC,Y64,64,Switch-II / Effector,3.26,33,11.0,"Heavy Direct Contact (<=3.5 A, >=15 pairs)"
+7T47,G12D,Switch-II Pocket (ON-state),6IC,Y96D,96,Switch-II / alpha-3,3.27,29,9.4,"Heavy Direct Contact (<=3.5 A, >=15 pairs)"
+7T47,G12D,Switch-II Pocket (ON-state),6IC,H95D/Q,95,Switch-II / alpha-3,2.88,27,8.7,"Heavy Direct Contact (<=3.5 A, >=15 pairs)"
+7T47,G12D,Switch-II Pocket (ON-state),6IC,R68S,68,Switch-II rim,2.95,22,7.1,"Heavy Direct Contact (<=3.5 A, >=15 pairs)"
+7T47,G12D,Switch-II Pocket (ON-state),6IC,Q99L,99,Switch-II base,3.48,20,6.5,"Heavy Direct Contact (<=3.5 A, >=15 pairs)"
+7T47,G12D,Switch-II Pocket (ON-state),6IC,D12V,12,P-loop (Allele),2.73,15,4.9,"Heavy Direct Contact (<=3.5 A, >=15 pairs)"
+7T47,G12D,Switch-II Pocket (ON-state),6IC,Y64,64,Switch-II / Effector,3.09,35,11.3,"Heavy Direct Contact (<=3.5 A, >=15 pairs)"
+6GJ8,G12D,Switch-I/II Groove,F0K,Y96D,96,Switch-II / alpha-3,,0,0.0,No Direct Contact (>4.5 A; allosteric effects not modeled)
+6GJ8,G12D,Switch-I/II Groove,F0K,H95D/Q,95,Switch-II / alpha-3,,0,0.0,No Direct Contact (>4.5 A; allosteric effects not modeled)
+6GJ8,G12D,Switch-I/II Groove,F0K,R68S,68,Switch-II rim,,0,0.0,No Direct Contact (>4.5 A; allosteric effects not modeled)
+6GJ8,G12D,Switch-I/II Groove,F0K,Q99L,99,Switch-II base,,0,0.0,No Direct Contact (>4.5 A; allosteric effects not modeled)
+6GJ8,G12D,Switch-I/II Groove,F0K,D12V,12,P-loop (Allele),,0,0.0,No Direct Contact (>4.5 A; allosteric effects not modeled)
+6GJ8,G12D,Switch-I/II Groove,F0K,Y64,64,Switch-II / Effector,,0,0.0,No Direct Contact (>4.5 A; allosteric effects not modeled)
+8QVU,G12D,Switch-II PROTAC Ternary (G12D Crystal),WYL,Y96D,96,Switch-II / alpha-3,3.4,32,13.1,"Heavy Direct Contact (<=3.5 A, >=15 pairs)"
+8QVU,G12D,Switch-II PROTAC Ternary (G12D Crystal),WYL,H95D/Q,95,Switch-II / alpha-3,3.34,24,9.8,"Heavy Direct Contact (<=3.5 A, >=15 pairs)"
+8QVU,G12D,Switch-II PROTAC Ternary (G12D Crystal),WYL,R68S,68,Switch-II rim,3.31,10,4.1,Direct Pocket Contact (<=4.5 A)
+8QVU,G12D,Switch-II PROTAC Ternary (G12D Crystal),WYL,Q99L,99,Switch-II base,3.31,14,5.7,Direct Pocket Contact (<=4.5 A)
+8QVU,G12D,Switch-II PROTAC Ternary (G12D Crystal),WYL,D12V,12,P-loop (Allele),,0,0.0,No Direct Contact (>4.5 A; allosteric effects not modeled)
+8QVU,G12D,Switch-II PROTAC Ternary (G12D Crystal),WYL,Y64,64,Switch-II / Effector,3.25,33,13.5,"Heavy Direct Contact (<=3.5 A, >=15 pairs)"
+8QU8,G12V,Switch-II PROTAC (G12V Cryo-EM Ref),WYL,Y96D,96,Switch-II / alpha-3,3.41,26,12.2,"Heavy Direct Contact (<=3.5 A, >=15 pairs)"
+8QU8,G12V,Switch-II PROTAC (G12V Cryo-EM Ref),WYL,H95D/Q,95,Switch-II / alpha-3,2.86,17,8.0,"Heavy Direct Contact (<=3.5 A, >=15 pairs)"
+8QU8,G12V,Switch-II PROTAC (G12V Cryo-EM Ref),WYL,R68S,68,Switch-II rim,3.43,13,6.1,Direct Pocket Contact (<=4.5 A)
+8QU8,G12V,Switch-II PROTAC (G12V Cryo-EM Ref),WYL,Q99L,99,Switch-II base,2.79,27,12.7,"Heavy Direct Contact (<=3.5 A, >=15 pairs)"
+8QU8,G12V,Switch-II PROTAC (G12V Cryo-EM Ref),WYL,D12V,12,P-loop (Allele),,0,0.0,No Direct Contact (>4.5 A; allosteric effects not modeled)
+8QU8,G12V,Switch-II PROTAC (G12V Cryo-EM Ref),WYL,Y64,64,Switch-II / Effector,3.63,15,7.0,Direct Pocket Contact (<=4.5 A)
+8TBK,G12C,Tri-Complex Interface (G12C Proxy),ZNI,Y96D,96,Switch-II / alpha-3,,0,0.0,No Direct Contact (>4.5 A; allosteric effects not modeled)
+8TBK,G12C,Tri-Complex Interface (G12C Proxy),ZNI,H95D/Q,95,Switch-II / alpha-3,,0,0.0,No Direct Contact (>4.5 A; allosteric effects not modeled)
+8TBK,G12C,Tri-Complex Interface (G12C Proxy),ZNI,R68S,68,Switch-II rim,,0,0.0,No Direct Contact (>4.5 A; allosteric effects not modeled)
+8TBK,G12C,Tri-Complex Interface (G12C Proxy),ZNI,Q99L,99,Switch-II base,,0,0.0,No Direct Contact (>4.5 A; allosteric effects not modeled)
+8TBK,G12C,Tri-Complex Interface (G12C Proxy),ZNI,D12V,12,P-loop (Allele),,0,0.0,No Direct Contact (>4.5 A; allosteric effects not modeled)
+8TBK,G12C,Tri-Complex Interface (G12C Proxy),ZNI,Y64,64,Switch-II / Effector,3.4,40,33.9,"Heavy Direct Contact (<=3.5 A, >=15 pairs)"

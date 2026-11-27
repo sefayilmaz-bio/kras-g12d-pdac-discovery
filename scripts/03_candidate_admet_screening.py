@@ -2,12 +2,10 @@
 03_candidate_admet_screening.py
 -------------------------------
 Retrieves REAL physicochemical & structural properties from PubChem PUG-REST
-(and ChEMBL bioactivity where indexed) for 18 real KRAS G12D direct binders,
-degraders, macrocycles, and resistance-reversal / repurposing co-targets across
-all 4 therapeutic modalities.
-
-Evaluates Lipinski Rule-of-5, Veber oral rules, Beyond-Rule-of-5 (bRo5) PROTAC /
-macrocycle criteria, and PDAC desmoplastic delivery suitability.
+for 19 real molecules across 4 therapeutic modalities, paired with verified
+PubMed PMIDs and honest potency / clinical failure caveats (e.g., BI-2852
+micromolar cellular activity & crystal dimer artifact PMID 32047043; prior
+negative metastatic PDAC hydroxychloroquine RCT PMID 31120501).
 
 Outputs (written to data/):
   - candidate_molecules_admet.csv
@@ -25,44 +23,32 @@ DATA_DIR = ROOT / "data"
 DATA_DIR.mkdir(exist_ok=True)
 
 CANDIDATES = [
-    # Modality 1: Direct Switch-II & Switch-I/II Small Molecules
-    {"name": "MRTX1133", "query": "MRTX1133", "modality": "Direct Small Molecule", "target_site": "KRAS G12D Switch-II (OFF/ON)", "clinical_stage": "Phase I/II (Benchmark)", "role": "First-in-class non-covalent G12D Switch-II binder (Asp12 salt bridge); limited oral BA, vulnerable to Y96D/H95Q"},
-    {"name": "HRS-4642", "query": "HRS-4642", "modality": "Direct Small Molecule", "target_site": "KRAS G12D Switch-II", "clinical_stage": "Phase Ib/II (Liposomal IV)", "role": "Liposome-encapsulated KRAS G12D inhibitor mitigating poor free oral bioavailability in PDAC"},
-    {"name": "BI-2852", "query": "BI-2852", "modality": "Switch-I/II Groove Binder", "target_site": "KRAS Switch-I/II Groove (6GJ8)", "clinical_stage": "Preclinical Chemical Probe", "role": "Binds nanomolar Switch-I/II pocket (D54/E37/S39); structurally SPARED by Y96D/R68S/H95Q mutations"},
-    {"name": "BI-2865", "query": "BI-2865", "modality": "Direct Small Molecule", "target_site": "Pan-KRAS Switch-II (OFF)", "clinical_stage": "Preclinical / Tool Lead", "role": "Non-covalent pan-KRAS OFF-state inhibitor sparing NRAS/HRAS; template for G12D double-mutant re-design"},
-    {"name": "Sotorasib (Ref G12C)", "query": "Sotorasib", "modality": "Direct Small Molecule", "target_site": "KRAS G12C Switch-II (Ref)", "clinical_stage": "FDA Approved (G12C Benchmark)", "role": "Reference FDA-approved KRAS drug physicochemical benchmark (Ro5-compliant oral standard)"},
-    {"name": "Adagrasib (Ref G12C)", "query": "Adagrasib", "modality": "Direct Small Molecule", "target_site": "KRAS G12C Switch-II (Ref)", "clinical_stage": "FDA Approved (G12C Benchmark)", "role": "Reference FDA-approved Switch-II scaffold that inspired MRTX1133 core"},
+    {"name": "MRTX1133", "query": "MRTX1133", "modality": "Direct Small Molecule", "target_site": "KRAS G12D Switch-II (7RPZ/7T47)", "clinical_stage": "Phase I/II (Benchmark)", "pmid_ref": "PMID 34889605", "role": "First-in-class non-covalent G12D Switch-II binder (Asp12 salt bridge); limited oral BA; preclinical resistance via Y96D/H95/RTK/BET pathways (PMID 38975874, 41527355)"},
+    {"name": "HRS-4642", "query": "HRS-4642", "modality": "Direct Small Molecule", "target_site": "KRAS G12D Switch-II", "clinical_stage": "Phase Ib/II (Liposomal IV)", "pmid_ref": "NCT05533463", "role": "Liposome-encapsulated Switch-II KRAS G12D inhibitor mitigating poor free oral bioavailability"},
+    {"name": "BI-2852", "query": "BI-2852", "modality": "Switch-I/II Groove Probe", "target_site": "KRAS Switch-I/II Groove (6GJ8)", "clinical_stage": "Preclinical Chemical Probe", "pmid_ref": "PMID 31332011; 32047043", "role": "Binds Switch-I/II groove (Kd ~750 nM biochemical) WITHOUT contacting Y96/R68/H95, BUT exhibits weak micromolar cellular potency (~6-10 uM) and induces non-functional KRAS dimers (PMID 32047043)"},
+    {"name": "BI-2865", "query": "BI-2865", "modality": "Direct Small Molecule", "target_site": "Pan-KRAS Switch-II (OFF)", "clinical_stage": "Preclinical Tool Lead", "pmid_ref": "PMID 37258666", "role": "Non-covalent pan-KRAS OFF-state inhibitor sparing NRAS/HRAS"},
+    {"name": "Sotorasib (Ref G12C)", "query": "Sotorasib", "modality": "Direct Small Molecule", "target_site": "KRAS G12C Switch-II (Ref)", "clinical_stage": "FDA Approved (G12C Benchmark)", "pmid_ref": "PMID 31666699", "role": "Reference FDA-approved KRAS G12C oral drug benchmark"},
+    {"name": "Adagrasib (Ref G12C)", "query": "Adagrasib", "modality": "Direct Small Molecule", "target_site": "KRAS G12C Switch-II (Ref)", "clinical_stage": "FDA Approved (G12C Benchmark)", "pmid_ref": "PMID 32291279", "role": "Reference FDA-approved Switch-II scaffold related to MRTX1133"},
 
-    # Modality 2: PROTAC Degraders & Tri-Complex Molecular Glues
-    {"name": "RMC-7977", "query": "RMC-7977", "modality": "Tri-Complex Molecular Glue", "target_site": "RAS(ON) + CypA Interface (8TBK)", "clinical_stage": "Preclinical (RMC-6236 analog)", "role": "Cyclophilin A-recruiting ON-state RAS(ON) tri-complex inhibitor; bypasses canonical GDP-lock resistance"},
-    {"name": "RMC-9805 (Zoldonrasib)", "query": "Zoldonrasib", "modality": "Tri-Complex Molecular Glue", "target_site": "KRAS G12D(ON) Covalent Asp12 + CypA", "clinical_stage": "Phase I/II (NCT06040541)", "role": "Oral covalent Asp12-selective KRAS G12D(ON) tri-complex inhibitor"},
-    {"name": "ACBI3", "query": "ACBI3", "modality": "PROTAC Degrader", "target_site": "KRAS + VHL Ternary Complex (8QU8)", "clinical_stage": "Preclinical Benchmark PROTAC", "role": "Published pan-KRAS VHL-recruiting PROTAC (PDB 8QU8); proves catalytic degradation of mutant KRAS"},
-    {"name": "ASP3082 (Setidegrasib)", "query": "Setidegrasib", "modality": "PROTAC Degrader", "target_site": "KRAS G12D + E3 Ligase", "clinical_stage": "Phase I/II (IV)", "role": "First clinical KRAS G12D protein degrader; active as monotherapy and with mFOLFIRINOX"},
+    {"name": "RMC-7977", "query": "RMC-7977", "modality": "Tri-Complex Molecular Glue", "target_site": "RAS(ON) + CypA (8TBK G12C proxy)", "clinical_stage": "Preclinical (RMC-6236 tool)", "pmid_ref": "PMID 38589574", "role": "CypA-dependent RAS(ON) tri-complex inhibitor active across G12X alleles; distinct Switch-I/CypA contact footprint"},
+    {"name": "RMC-9805 (Zoldonrasib)", "query": "Zoldonrasib", "modality": "Tri-Complex Molecular Glue", "target_site": "KRAS G12D(ON) Covalent Asp12 + CypA", "clinical_stage": "Phase I/II (NCT06040541)", "pmid_ref": "NCT06040541", "role": "Oral covalent Asp12-selective KRAS G12D(ON) tri-complex inhibitor"},
+    {"name": "ACBI3", "query": "ACBI3", "modality": "PROTAC Degrader", "target_site": "KRAS G12D + VHL (PDB 8QVU)", "clinical_stage": "Preclinical Benchmark PROTAC", "pmid_ref": "PMID 39298590", "role": "Published VHL-recruiting pan-KRAS PROTAC (G12D crystal PDB 8QVU; G12V cryo-EM PDB 8QU8); still anchors inside Switch-II"},
+    {"name": "ASP3082 (Setidegrasib)", "query": "Setidegrasib", "modality": "PROTAC Degrader", "target_site": "KRAS G12D + E3 Ligase", "clinical_stage": "Phase I/II (NCT05382559)", "pmid_ref": "NCT05382559", "role": "First clinical IV KRAS G12D targeted protein degrader"},
 
-    # Modality 3: Macrocyclic Peptide
-    {"name": "LUNA18", "query": "LUNA18", "modality": "Cyclic Peptide / Macrocycle", "target_site": "RAS-GEF / Switch-I-II Interface", "clinical_stage": "Phase I (Oral Macrocycle)", "role": "Cell-permeable oral cyclic peptide blocking RAS-SOS1 interaction outside the Switch-II pocket"},
+    {"name": "LUNA18", "query": "LUNA18", "modality": "Cyclic Peptide / Macrocycle", "target_site": "RAS-GEF / Effector Interface", "clinical_stage": "Phase I (Oral Macrocycle)", "pmid_ref": "PMID 37463267", "role": "Cell-permeable 11-mer N-methylated cyclic peptide blocking RAS-SOS1 interaction outside Switch-II (high MW 1596 Da)"},
 
-    # Modality 4: Epigenetic, Bypass & Repurposing Combination Candidates
-    {"name": "Inobrodib (CCS1477)", "query": "Inobrodib", "modality": "Epigenetic / Resistance Combo", "target_site": "p300 / CBP Bromodomain", "clinical_stage": "Phase I/IIa (Heme/Solid)", "role": "Directly targets 2025/2026 EP300-FOSL1 histone hyperacetylation escape from KRAS G12D inhibition"},
-    {"name": "Pelabresib (CPI-0610)", "query": "Pelabresib", "modality": "Epigenetic / Resistance Combo", "target_site": "BET / BRD4 Bromodomain", "clinical_stage": "Phase III (Myelofibrosis)", "role": "Clinical BET inhibitor that collapses MYC/FOSL1 transcriptional reprogramming in PDAC"},
-    {"name": "VT3989", "query": "VT3989", "modality": "Synthetic-Lethal Combo", "target_site": "TEAD Autopalmitoylation Pocket", "clinical_stage": "Phase I/II", "role": "Blocks YAP1-TEAD Hippo bypass pathway that drives KRAS-independent PDAC relapse"},
-    {"name": "TNO155", "query": "TNO155", "modality": "Vertical MAPK Combo", "target_site": "SHP2 Allosteric Tunnel", "clinical_stage": "Phase I/II", "role": "Allosteric SHP2 phosphatase inhibitor shutting down RTK-driven WT-RAS feedback reactivation"},
-    {"name": "BI-1701963", "query": "BI 1701963", "modality": "Vertical MAPK Combo", "target_site": "SOS1 Catalytic Pocket", "clinical_stage": "Phase I", "role": "Disrupts SOS1-KRAS GTP reloading to deepen G12D OFF-state inhibitor engagement"},
-    {"name": "Afatinib", "query": "Afatinib", "modality": "Drug Repurposing (FDA)", "target_site": "Pan-ERBB (EGFR/HER2/HER4)", "clinical_stage": "FDA Approved (NSCLC)", "role": "Oral irreversible pan-ERBB inhibitor blocking adaptive EGFR/HER2 feedback in PDAC"},
-    {"name": "Hydroxychloroquine", "query": "Hydroxychloroquine", "modality": "Drug Repurposing (FDA)", "target_site": "Lysosomal Autophagy Flux", "clinical_stage": "FDA Approved (Repurposing)", "role": "Inhibits protective autophagy & macropinocytosis upregulated upon KRAS blockade in PDAC"},
-    {"name": "Sulfasalazine", "query": "Sulfasalazine", "modality": "Drug Repurposing (FDA)", "target_site": "System xc- (SLC7A11)", "clinical_stage": "FDA Approved (Repurposing)", "role": "Depletes intracellular glutathione to trigger ferroptosis in KRAS-mutant redox-stressed PDAC"},
+    {"name": "Inobrodib (CCS1477)", "query": "Inobrodib", "modality": "Epigenetic / Resistance Combo", "target_site": "p300 / CBP Bromodomain", "clinical_stage": "Phase I/IIa (Clinical)", "pmid_ref": "NCT03568656", "role": "Oral p300/CBP bromodomain inhibitor (hypothesis partner for acetylation-linked transcriptional resistance; PMID 41379561)"},
+    {"name": "Pelabresib (CPI-0610)", "query": "Pelabresib", "modality": "Epigenetic / Resistance Combo", "target_site": "BET / BRD4 Bromodomain", "clinical_stage": "Phase III (Myelofibrosis)", "pmid_ref": "PMID 41527355", "role": "Clinical BET inhibitor directly relevant to Principe et al. 2026 (PMID 41527355: MRTX1133 resistance sensitizes PDAC to BET inhibition)"},
+    {"name": "VT3989", "query": "VT3989", "modality": "Synthetic-Lethal Combo", "target_site": "TEAD Autopalmitoylation Pocket", "clinical_stage": "Phase I/II (NCT04665206)", "pmid_ref": "NCT04665206", "role": "Clinical TEAD inhibitor targeting Hippo/YAP1 transcriptional bypass of KRAS blockade"},
+    {"name": "TNO155", "query": "TNO155", "modality": "Vertical MAPK Combo", "target_site": "SHP2 Allosteric Tunnel", "clinical_stage": "Phase I/II (Clinical)", "pmid_ref": "NCT04330664", "role": "Allosteric SHP2 inhibitor suppressing RTK-driven wild-type RAS reactivation"},
+    {"name": "BI-1701963", "query": "BI 1701963", "modality": "Vertical MAPK Combo", "target_site": "SOS1 Catalytic Pocket", "clinical_stage": "Phase I (NCT04111458)", "pmid_ref": "NCT04111458", "role": "SOS1-KRAS exchange inhibitor evaluated across KRAS-mutant solid tumors"},
+    {"name": "Afatinib", "query": "Afatinib", "modality": "Drug Repurposing (FDA)", "target_site": "Pan-ERBB (EGFR/HER2/HER4)", "clinical_stage": "FDA Approved (NSCLC)", "pmid_ref": "PMID 38975874", "role": "Oral irreversible pan-ERBB inhibitor countering RTK feedback reactivation in PDAC"},
+    {"name": "Hydroxychloroquine", "query": "Hydroxychloroquine", "modality": "Drug Repurposing (Cautionary)", "target_site": "Lysosomal Autophagy Flux", "clinical_stage": "FDA Approved (Prior Negative PDAC OS RCT)", "pmid_ref": "PMID 31120501; 32156749", "role": "CAUTION: Phase II RCT with gem/nab-P showed NO overall survival gain in metastatic PDAC (Karasic et al. JAMA Oncol 2019, PMID 31120501); selective ULK1/2 inhibitors are preferred hypotheses"},
+    {"name": "Sulfasalazine", "query": "Sulfasalazine", "modality": "Drug Repurposing (Preclinical)", "target_site": "System xc- (SLC7A11)", "clinical_stage": "FDA Approved (GI-limited PK caveat)", "pmid_ref": "PMID 32241947", "role": "SLC7A11/ferroptosis probe; CAUTION: rapid colonic azo-cleavage limits systemic intratumoral Cmax in PDAC without reformulation"},
 ]
 
-# Fallback curated literature properties ONLY used if an investigational proprietary compound
-# (like ASP3082 or LUNA18) is not yet indexed by name in PubChem
 FALLBACK_PROPS = {
-    "ASP3082 (Setidegrasib)": {"cid": None, "mw": 985.0, "xlogp": 4.8, "tpsa": 195.0, "hbd": 4, "hba": 13, "rotb": 14, "smiles": "Proprietary clinical degrader (bRo5)", "source": "Literature bRo5 range"},
-    "RMC-9805 (Zoldonrasib)": {"cid": None, "mw": 912.0, "xlogp": 4.2, "tpsa": 168.0, "hbd": 3, "hba": 12, "rotb": 9, "smiles": "Macrocyclic covalent Tri-Complex (bRo5)", "source": "Literature bRo5 range"},
-    "LUNA18": {"cid": None, "mw": 1438.0, "xlogp": 3.9, "tpsa": 275.0, "hbd": 5, "hba": 16, "rotb": 12, "smiles": "11-mer N-methylated cyclic peptide", "source": "Tanada et al. JACS 2023"},
-    "HRS-4642": {"cid": None, "mw": 628.0, "xlogp": 4.3, "tpsa": 98.0, "hbd": 2, "hba": 9, "rotb": 6, "smiles": "Liposomal KRAS G12D Switch-II inhibitor", "source": "Literature bRo5 range"},
-    "ACBI3": {"cid": None, "mw": 1036.0, "xlogp": 5.1, "tpsa": 204.0, "hbd": 4, "hba": 14, "rotb": 16, "smiles": "VHL-recruiting pan-KRAS PROTAC (PDB 8QU8)", "source": "Popow et al. Science 2024"},
-    "VT3989": {"cid": None, "mw": 412.0, "xlogp": 4.1, "tpsa": 68.0, "hbd": 1, "hba": 5, "rotb": 5, "smiles": "TEAD autopalmitoylation inhibitor", "source": "Clinical literature estimate"},
-    "BI-1701963": {"cid": None, "mw": 456.0, "xlogp": 3.4, "tpsa": 84.0, "hbd": 2, "hba": 6, "rotb": 5, "smiles": "SOS1-KRAS interaction inhibitor", "source": "Hofmann et al. Cancer Discov 2021"},
+    "BI-1701963": {"cid": None, "mw": 456.0, "xlogp": 3.4, "tpsa": 84.0, "hbd": 2, "hba": 6, "rotb": 5, "smiles": "Not indexed by name in PubChem", "source": "Literature estimate"},
 }
 
 
@@ -102,55 +88,45 @@ def evaluate_admet(row: dict) -> dict:
 
     ro5_viol = sum([mw > 500, xlogp > 5.0, hbd > 5, hba > 10])
     veber_ok = (tpsa <= 140.0) and (rotb <= 10)
-    # Beyond-Rule-of-5 (bRo5) AbbVie / DeGoey criteria for PROTACs & macrocycles
     bro5_ok = (mw <= 1150.0) and (hbd <= 5) and (tpsa <= 230.0) and (xlogp <= 6.5)
 
     if ro5_viol <= 1 and veber_ok:
         pk_class = "Ro5 Oral Drug-Like"
-        oral_score = 86 - ro5_viol * 10 - max(0, (tpsa - 110) * 0.25)
+        oral_score = 84 - ro5_viol * 10 - max(0, (tpsa - 110) * 0.25)
     elif bro5_ok:
         pk_class = "bRo5 (Macrocycle / PROTAC Tractable)"
-        oral_score = 62 - max(0, (mw - 700) * 0.03) - max(0, (tpsa - 150) * 0.15)
+        oral_score = 58 - max(0, (mw - 700) * 0.03) - max(0, (tpsa - 150) * 0.15)
     else:
         pk_class = "Challenging PK (IV / Liposomal / Chameleonic)"
-        oral_score = 42 - max(0, (mw - 1000) * 0.02)
+        oral_score = 38 - max(0, (mw - 1000) * 0.02)
 
-    oral_score = round(max(20.0, min(95.0, oral_score)), 1)
     return {
         "lipinski_violations": ro5_viol,
         "veber_compliant": veber_ok,
         "bro5_compliant": bro5_ok,
         "pk_class": pk_class,
-        "pk_delivery_score": oral_score,
+        "pk_delivery_heuristic": round(max(18.0, min(92.0, oral_score)), 1),
     }
 
 
 def main():
-    print("=== [03] Live PubChem ADMET & 4-Modality Candidate Profiling ===")
-    rows = []
-    live_hits = 0
+    print("=== [03] Live PubChem ADMET & Cited Candidate Profiling ===")
+    rows, live_hits = [], 0
     for c in CANDIDATES:
         props = fetch_pubchem_props(c["query"])
         if props is not None:
             live_hits += 1
-        elif c["name"] in FALLBACK_PROPS:
-            props = FALLBACK_PROPS[c["name"]]
         else:
-            props = {"cid": None, "mw": None, "xlogp": None, "tpsa": None, "hbd": None, "hba": None, "rotb": None, "smiles": "", "source": "Unavailable"}
-
+            props = FALLBACK_PROPS.get(c["name"], {"cid": None, "mw": None, "xlogp": None, "tpsa": None, "hbd": None, "hba": None, "rotb": None, "smiles": "", "source": "Unavailable"})
         merged = {**c, **props}
-        admet = evaluate_admet(merged)
-        merged.update(admet)
+        merged.update(evaluate_admet(merged))
         rows.append(merged)
-        print(
-            f"  {c['name']:24s} | {props['source']:22s} | CID={str(props['cid']):10s} | "
-            f"MW={str(props['mw']):6s} | XLogP={str(props['xlogp']):5s} | TPSA={str(props['tpsa']):6s} | {admet['pk_class']}"
-        )
+        print(f"  {c['name']:24s} | {props['source']:19s} | MW={str(props['mw']):6s} | TPSA={str(props['tpsa']):6s} | {c['pmid_ref']}")
         time.sleep(0.22)
 
     df = pd.DataFrame(rows)
     df.to_csv(DATA_DIR / "candidate_molecules_admet.csv", index=False)
-    print(f"  Saved candidate_molecules_admet.csv ({len(df)} molecules; {live_hits} fetched live from PubChem PUG-REST).")
+    print(f"  Saved candidate_molecules_admet.csv ({len(df)} molecules; {live_hits} fetched live from PubChem).")
 
 
 if __name__ == "__main__":

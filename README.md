@@ -1,72 +1,58 @@
-# KRAS G12D–PDAC Computational Discovery & Research-Gap Repository
+# KRAS G12D–PDAC Hesaplamalı Yapı Analizi ve Hipotez Önceliklendirme Taslağı
 
-**Pankreas Kanseri (`PDAC`) İçin `KRAS G12D` Atomik Cep Biyofiziği, Canlı Klinik Boşluk (*White-Space*) Analizi, 4-Modaliteli Aday Molekül Taraması, Monte Carlo Fizibilite Olasılıkları ve Islak-Lab Yol Haritası**  
-*(Reproducible Structural Bioinformatics, White-Space Mining, Candidate ADMET Profiling & Experimental Validation Roadmap for KRAS G12D Pancreatic Cancer)*
+*(Reproducible Python Structural Geometry, Dual-Scope Trial Audit, PubChem ADMET & Assumption-Based Hypothesis-Prioritization Draft for KRAS G12D Pancreatic Cancer)*
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](run_all.py)
-[![RCSB PDB](https://img.shields.io/badge/PDB_Structures-7RPZ_%7C_7T47_%7C_6GJ8_%7C_8TBK_%7C_8QU8-0F766E?style=for-the-badge)](data/structural_summary.json)
-[![ClinicalTrials](https://img.shields.io/badge/ClinicalTrials.gov-103_Live_Trials-1D4ED8?style=for-the-badge)](data/clinical_trials_kras_g12d.csv)
-[![Monte Carlo](https://img.shields.io/badge/Monte_Carlo-N%3D10%2C000-7C3AED?style=for-the-badge)](data/hypothesis_feasibility_mc.csv)
+[![Verified PDBs](https://img.shields.io/badge/PDBs-7RPZ_%7C_7T47_%7C_8QVU_%7C_6GJ8_(G12D)-0F766E?style=for-the-badge)](data/structural_summary.json)
+[![ClinicalTrials](https://img.shields.io/badge/ClinicalTrials.gov-103_G12D_Trials-1D4ED8?style=for-the-badge)](data/clinical_trials_kras_g12d.csv)
 
-> 📖 **Tam Bilimsel Keşif Raporları / Full Scientific Discovery Dossiers:**  
-> 🇹🇷 **[Türkçe Tam Rapor (`reports/REPORT_TR.md`)](reports/REPORT_TR.md)** · 🇬🇧 **[Full English Dossier (`reports/REPORT_EN.md`)](reports/REPORT_EN.md)**
-
----
-
-## 🔬 Proje Ne Yapar? / What This Repository Does
-
-Bu depo, henüz FDA onaylı spesifik hedefli ilacı bulunmayan **`KRAS G12D`-mutant pankreas kanseri (PDAC)** için tamamen tekrarlanabilir, canlı biyomedikal API'lere bağlı 5 aşamalı bir hesaplamalı keşif hattıdır:
-
-1. **Gerçek 3B Kristal / Cryo-EM Cep Analizi (`scripts/01_structural_pocket_analysis.py`):** `RCSB PDB`'den 5 deneysel yapıyı (`7RPZ`, `7T47`, `6GJ8`, `8TBK`, `8QU8`) indirir; ağır-atom temaslarını (`≤ 4.5 Å`), `Asp12` tuz köprüsü mesafesini (`2.70 Å`), ikincil direnç mutasyonlarının (`Y96D`, `H95D`, `R68S`, `H95Q`, `Q99L`) yapısal $\Delta\Delta G$ etkisini, `MRTX1133` PROTAC çıkış vektör atomlarını (`C29`, `C30`, `C31`, `N06`) ve `VHL` ubikitinasyon lizinlerini (`LYS101` `7.89 Å`, `LYS88` `9.17 Å`) hesaplar.
-2. **Canlı Klinik & Literatür Boşluk Madenciliği (`scripts/02_clinical_literature_whitespace.py`):** `ClinicalTrials.gov v2` (**103** canlı `KRAS G12D` çalışması) ve `Europe PMC` üzerinden 16 mekanistik kesişimi tarayarak **0 klinik çalışmalı gerçek araştırma boşluklarını** puanlar.
-3. **4 Modalitede Canlı PubChem ADMET Taraması (`scripts/03_candidate_admet_screening.py`):** 19 gerçek molekül (`18`'i canlı PubChem PUG-REST'ten) için Lipinski Ro5, Veber ve bRo5 PROTAC/makrosiklus uygunluğunu çıkarır.
-4. **Şeffaf Monte Carlo (`N = 10.000`) Olasılık Motoru (`scripts/04_monte_carlo_feasibility.py`):** 10 somut hipotez için hem **Preklinik (Organoid)** hem **Klinik Faz II+** tutma olasılıklarını (`%90 CI`) ve 3 kademeli ıslak-laboratuvar deney protokolünü üretir.
-5. **Otomatik Vektör Grafikler & Çift Dilli Raporlar (`scripts/05_generate_figures_and_reports.py`):** 5 adet SVG bilimsel figür ile Türkçe ve İngilizce keşif raporlarını oluşturur.
+> ⚠️ **Bilimsel Dürüstlük Notu:** Bu depo bir ilaç keşfi iddiası değil; açık erişimli veritabanlarını (`RCSB PDB`, `ClinicalTrials.gov v2`, `NCBI PubMed`, `NIH PubChem`) Python ile analiz eden **hesaplamalı bir hipotez önceliklendirme taslağıdır**. Temas verileri doğrudan kristal koordinatlarından ölçülmüştür (heuristik ΔΔG/kat-kayıp tahmini yapılmaz); önceliklendirme skorları (`0–100`) ise varsayımlara dayalı, deneysel olarak doğrulanmamış bir sıralama rubriğidir (gerçek klinik olasılık değildir; bkz. Wong et al. `PMID 29394327`).
+>
+> 📖 **Tam Raporlar:** 🇹🇷 **[Türkçe Taslak (`reports/REPORT_TR.md`)](reports/REPORT_TR.md)** · 🇬🇧 **[English Draft (`reports/REPORT_EN.md`)](reports/REPORT_EN.md)**
 
 ---
 
-## 📊 Temel Bulgular ve Görseller / Key Quantitative Findings
+## 🔍 Neler Doğrudan Ölçülür? / What This Pipeline Computes
 
-### 1. Direnç Mutasyonları Neden Switch-II'yi Çökertirken `6GJ8` & `8TBK`'yı Es Geçer?
+1. **Alel Doğrulamalı 3B Temas Geometrisi (`scripts/01_structural_pocket_analysis.py`):** `7RPZ`, `7T47`, `6GJ8`, **`8QVU` (`KRAS G12D` + `ACBI3` + `pVHL`, 2.24 Å)** yapıları ile referans/vekil olarak açıkça etiketlenen `8QU8` (`G12V` tam Cullin-2 cryo-EM) ve `8TBK` (`G12C` CypA tri-kompleks vekili) üzerinden yalnızca gerçek ağır-atom temasları (`≤ 4.5 Å`), `Asp12` mesafesi (`2.70 Å`), `MRTX1133` solvent-açık atomları (`C29`/`C30`) ve `8QVU` VHL yüzey lizinleri (`LYS101` `8.00 Å`) ölçülür.
+2. **Çift-Kapsamlı Klinik & PubMed Sorgusu (`scripts/02_clinical_literature_whitespace.py`):** Anahtar kelime körlüğünü önlemek için hem dar `"KRAS G12D"` hem de geniş `"KRAS + pancreatic"` `ClinicalTrials.gov v2` sayımları ile canlı `PubMed` yayın sayıları birlikte raporlanır.
+3. **Canlı PubChem ADMET & Literatür Kısıtları (`scripts/03_candidate_admet_screening.py`):** `18/19` molekül canlı PubChem API'den çekilir; `BI-2852` zayıf hücresel etki/dimer artefaktı (`PMID 32047043`) ve negatif metastatik PDAC HCQ RCT'si (`PMID 31120501`) gibi kritik kısıtlar açıkça belgelenir.
+4. **Varsayımlara Dayalı Rubrik & Ağırlık Duyarlılığı (`scripts/04_monte_carlo_feasibility.py`):** Klinik başarı yüzdesi uydurmak yerine `0–100` şeffaf önceliklendirme rubriği ve `N = 10.000` ağırlık duyarlılığı aralığı üretilir.
+
+---
+
+## 📊 Doğrudan Ölçülen Grafikler ve Rubrik Özeti
+
 ![Fig 1](figures/fig1_pocket_contacts_and_resistance.svg)
 
-### 2. Rasyonel PROTAC Tasarımı: `MRTX1133` Çıkış Vektörleri & `VHL` Ubikitinasyon Lizinleri
 ![Fig 2](figures/fig2_protac_exit_vectors.svg)
 
-### 3. Yapılmamış / Az Çalışılmış Araştırma Boşlukları (*White-Space* Haritası)
 ![Fig 3](figures/fig3_whitespace_landscape.svg)
 
-### 4. 4 Modalitede Canlı PubChem ADMET & Teslimat Uzayı
 ![Fig 4](figures/fig4_candidate_admet_space.svg)
 
-### 5. 10 Somut Hipotezin Monte Carlo (`N = 10.000`) Başarı Olasılıkları
 ![Fig 5](figures/fig5_hypothesis_probabilities.svg)
 
-| Sıra | ID | Araştırma Hipotezi | Modalite | Klinik Çalışma | White-Space | Preklinik Olasılık (%90 CI) | Klinik Faz II+ Olasılık (%90 CI) | Öncelik |
-| :-: | :-: | :--- | :--- | :-: | :-: | :-: | :-: | :-: |
-| 1 | **H3** | KRAS G12D(ON) Tri-Kompleks + YAP/TEAD (VT3989) Hippo Kaçış Blokajı | Synthetic-Lethal / Tri-Complex Combo | `0` | `68.8` | **87.3%** `[81.4%-92.3%]` | **28.9%** `[24.2%-33.6%]` | **74.6** |
-| 2 | **H1** | KRAS G12D İnhibitörü + EP300/BET Epigenetik Direnç Kırma (Inobrodib / Pelabresib) | Epigenetic / Repurposing Combo | `0` | `69.8` | **83.5%** `[76.8%-89.3%]` | **28.8%** `[24.2%-33.1%]` | **73.3** |
-| 3 | **H6** | KRAS G12D + Otofaji / Makropinositoz Blokajı (Hidroksiklorokin / ULK1 İnhibitörü) | Drug Repurposing / Metabolic Combo | `0` | `63.5` | **81.0%** `[73.6%-87.4%]` | **24.3%** `[20.6%-27.7%]` | **67.4** |
-| 4 | **H9** | Kovalent Asp12 Elektrofilik Tri-Kompleks (Zoldonrasib Sınıfı) + Stromal FAK Blokajı | Tri-Complex + Microenvironment Combo | `2` | `44.7` | **83.6%** `[77.0%-89.3%]` | **26.8%** `[22.6%-30.9%]` | **64.5** |
-| 5 | **H5** | KRAS G12D + Sistem xc- / Ferroptoz Duyarlılaştırma (Sulfasalazin Yeniden Konumlandırma) | Drug Repurposing (FDA) + Metabolic | `0` | `63.1` | **79.4%** `[72.0%-86.2%]` | **17.4%** `[14.2%-20.6%]` | **62.2** |
-| 6 | **H2** | Switch-I/II Oluğu Çapalı (BI-2852 Bazlı) VHL-PROTAC: G12D/Y96D Çift-Mutant Yıkıcı | PROTAC Degrader (Novel Design) | `0` | `71.2` | **72.9%** `[65.3%-80.0%]` | **10.0%** `[7.9%-12.1%]` | **57.1** |
-| 7 | **H8** | KRAS G12D + Pan-ERBB (Afatinib) / SHP2 (TNO155) Dikey Geri Bildirim Blokajı | Vertical RTK/MAPK Combo | `23` | `13.9` | **82.7%** `[75.7%-88.8%]` | **29.8%** `[24.8%-34.6%]` | **56.9** |
-| 8 | **H7** | Oral Makrosiklik Peptit (LUNA18 Türevi) + Asp12 Katyonik Arjinin Kelepçesi | Cyclic Peptide / Macrocycle | `0` | `63.8` | **71.6%** `[63.8%-78.7%]` | **8.3%** `[6.7%-10.1%]` | **53.3** |
-| 9 | **H4** | MRTX1133 Solvent-Açık Çıkış Vektörlü (PDB 7RPZ) Asp12-Seçici VHL PROTAC Optimizasyonu | PROTAC Degrader | `6` | `30.9` | **74.5%** `[66.2%-82.1%]` | **16.0%** `[13.0%-19.2%]` | **49.6** |
-| 10 | **H10** | Tek Ajan Kovalent-Olmayan Switch-II Küçük Molekül Monoterapisi (Referans Baz) | Direct Small Molecule (Baseline) | `22` | `15.4` | **77.9%** `[69.0%-85.8%]` | **20.0%** `[16.5%-23.5%]` | **49.0** |
+| Sıra | ID | Hipotez | Rubrik Skoru (0–100 · Varsayım Bazlı)* | Ağırlık Duyarlılığı | Dar G12D / Geniş PDAC Çalışma | Kaynaklar (PMID/NCT) |
+| :-: | :-: | :--- | :-: | :-: | :-: | :--- |
+| 1 | **H1** | KRAS G12D İnhibitörü + BET İnhibisyonu (Pelabresib) Epigenetik Direnç Kırma | **83.9** | `[82.8-85.1]` | `0` / `1` | `PMID 41527355 (Principe 2026); PMID 41379561 (Chen 2026)` |
+| 2 | **H2** | KRAS G12D(ON) Tri-Kompleks + YAP/TEAD (VT3989) Hippo Kaçış Blokajı | **80.6** | `[77.8-83.0]` | `0` / `0` | `PMID 38589574 (Holderfield 2024); PMID 38975874 (Dilly 2024)` |
+| 3 | **H4** | KRAS G12D + Seçici ULK1/2 Otofaji/Makropinositoz Blokajı (HCQ Yerine DCC-3116) | **76.1** | `[74.8-77.6]` | `0` / `5` | `PMID 39879317 (Li 2025); CAUTION: PMID 31120501 (Karasic 2019 negative HCQ RCT)` |
+| 4 | **H6** | Kovalent Asp12 Tri-Kompleks + Stromal FAK (Defactinib) Desmoplazi Eş-Hedefleme | **72.8** | `[71.0-74.5]` | `2` / `4` | `PMID 38294344 (Kumarasamy 2024); NCT06040541` |
+| 5 | **H7** | KRAS G12D + Ferroptoz Duyarlılaştırma (Yeni Nesil SLC7A11/GPX4 — Sulfasalazin PK Kısıtı) | **72.6** | `[68.6-76.3]` | `0` / `1` | `PMID 32241947 (Badgley 2020 Science — cysteine depletion in PDAC)` |
+| 6 | **H3** | KRAS G12D + Pan-ERBB (Afatinib) / SHP2 (TNO155) Dikey Geri Bildirim Blokajı | **70.2** | `[63.8-75.9]` | `23` / `60` | `PMID 38975874 (Dilly 2024); PMID 37831007 (Wei 2024)` |
+| 7 | **H8** | Switch-I/II Oluğu (BI-2852 Sınıfı) Çapalı VHL-PROTAC — Erken Kavram Tasarımı (Yüksek Risk) | **65.9** | `[60.6-71.4]` | `0` / `0` | `PMID 31332011 (Kessler 2019); CAVEAT: PMID 32047043 (Tran 2020 dimer artifact)` |
+| 8 | **H10** | Tek Ajan Switch-II Küçük Molekül Monoterapisi (Referans Kontrol Kolu) | **64.2** | `[58.0-70.5]` | `22` / `20` | `PMID 34889605; PMID 38975874` |
+| 9 | **H9** | Oral Makrosiklik Peptit (LUNA18 Sınıfı) — Asp12 Seçicilik Mühendisliği (Yüksek Risk) | **63.0** | `[57.6-68.0]` | `0` / `10` | `PMID 37463267 (Tanada 2023 JACS)` |
+| 10 | **H5** | G12D PDB 8QVU / 7RPZ Çıkış Vektörlü (C29/C30) Yeni Nesil VHL PROTAC Optimizasyonu | **62.4** | `[58.2-66.6]` | `6` / `2` | `PMID 39298590 (Popow 2024; PDB 8QVU/8QU8); PMID 34889605 (PDB 7RPZ)` |
+
+*\*Rubrik skoru varsayımlara dayalı, deneysel olarak doğrulanmamış bir önceliklendirme sırasıdır; gerçek klinik başarı olasılığı değildir.*
 
 ---
 
-## ▶️ Tek Komutla Tekrarlanabilirlik / Reproducibility
+## ▶️ Tekrarlanabilir Çalıştırma
 
 ```bash
 pip install -r requirements.txt
 python run_all.py
 ```
-
-Tüm ham ve işlenmiş tablolar anında inceleme için `data/` altında saklanmıştır:
-- `data/structural_summary.json` · `data/pocket_contacts.csv` · `data/resistance_vulnerability_matrix.csv` · `data/protac_exit_vectors_7rpz.csv`
-- `data/clinical_trials_kras_g12d.csv` · `data/whitespace_matrix.csv` · `data/candidate_molecules_admet.csv`
-- `data/hypothesis_feasibility_mc.csv` · `data/experimental_roadmap.json`
-
-> ⚠️ *Not: Tüm olasılık yüzdeleri şeffaf in-silico önceliklendirme tahminleridir; ıslak laboratuvar (biyokimyasal, organoid ve in-vivo) doğrulaması gerektirir.*

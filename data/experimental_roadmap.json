@@ -1,4 +1,5 @@
 {
+  "historical_oncology_context": "Wong et al., Biostatistics 2019 (PMID 29394327; Corrigendum PMID 30445524): overall oncology Phase I -> Approval probability ~3.4%-5.3%.",
   "tier1_biochemical": {
     "duration_weeks": "4-8",
     "assays": [
@@ -7,12 +8,12 @@
         "go_criteria": "IC50 < 50 nM on G12D; >50x selectivity vs WT KRAS"
       },
       {
-        "assay": "SPR (Biacore) Kinetics on G12D, G12D/Y96D, G12D/R68S, G12D/H95Q",
-        "go_criteria": "Kd < 100 nM; <5x loss on Y96D/H95Q for resistance-bypass candidates"
+        "assay": "SPR (Biacore) Kinetics on G12D, G12D/Y96D, G12D/R68S, G12D/H95Q, G12D/Y64A",
+        "go_criteria": "Directly measure experimental fold-change in Kd (including allosteric mutants)"
       },
       {
-        "assay": "NanoDSF Thermal Shift (Delta Tm) + VHL/CypA Ternary Complex AlphaLISA",
-        "go_criteria": "Delta Tm >= +4 C; ternary cooperativity alpha >= 1.5"
+        "assay": "NanoDSF Thermal Shift + VHL/CypA Ternary Complex AlphaLISA + Native MS Monomer/Dimer Check",
+        "go_criteria": "Ternary cooperativity alpha >= 1.5; confirm absence of BI-2852-like dimer artifacts"
       }
     ]
   },
@@ -25,11 +26,11 @@
       },
       {
         "assay": "Isogenic CRISPR Knock-in KRAS G12D/Y96D & HiBiT-KRAS Degradation Kinetics",
-        "go_criteria": "DC50 < 100 nM, Dmax > 80% within 6h (PROTACs); <3x IC50 shift"
+        "go_criteria": "DC50 < 100 nM, Dmax > 80% within 6h (PROTACs)"
       },
       {
-        "assay": "Combo Synergy (Bliss/Loewe) + 28-Day Clonogenic Relapse Assay (EP300/BET, YAP/TEAD, Ferroptosis)",
-        "go_criteria": "Bliss Synergy Score > +15; >85% reduction in 28-day persister colonies"
+        "assay": "Combo Synergy (Bliss/Loewe) + 28-Day Clonogenic Relapse Assay (BET, YAP/TEAD, ULK1/2)",
+        "go_criteria": "Bliss Synergy > +15; >80% reduction in 28-day persister colonies"
       }
     ]
   },
@@ -38,15 +39,15 @@
     "assays": [
       {
         "assay": "Patient-Derived PDAC Organoids (PDOs) + Pancreatic Stellate Cell (CAF) Co-Culture",
-        "go_criteria": "Sustained apoptosis (cleaved Caspase-3) across >=4/6 G12D PDO lines"
+        "go_criteria": "Sustained apoptosis across >=4/6 G12D PDO lines"
       },
       {
         "assay": "Mouse PK / Desmoplastic Intratumoral Exposure (KPC Orthotopic PDAC Model)",
         "go_criteria": "Free intratumoral drug concentration > 3x cellular IC90 for >= 12h"
       },
       {
-        "assay": "In-Vivo Efficacy & Biomarker PD (pERK, FOSL1, CYR61, Cleaved PARP)",
-        "go_criteria": ">60% tumor volume regression or durable TGI > 85% with <10% body-weight loss"
+        "assay": "In-Vivo Efficacy & Biomarker PD (pERK, MYC, CYR61, Cleaved PARP) + Tolerability",
+        "go_criteria": "Durable TGI > 85% with acceptable hematologic/GI safety margin"
       }
     ]
   }
