@@ -1,0 +1,82 @@
+{
+  "total_kras_g12d_trials": 103,
+  "pdac_relevant_trials": 84,
+  "modality_breakdown": {
+    "Other / Combination / Observational": 37,
+    "Direct Small Molecule (G12D / Pan-KRAS)": 27,
+    "Immunotherapy / TCR / Vaccine": 21,
+    "PROTAC / Degrader": 11,
+    "Tri-Complex / Molecular Glue": 6,
+    "RNAi / Exosome / Oligonucleotide": 1
+  },
+  "status_breakdown": {
+    "RECRUITING": 59,
+    "NOT_YET_RECRUITING": 17,
+    "ACTIVE_NOT_RECRUITING": 12,
+    "TERMINATED": 5,
+    "COMPLETED": 4,
+    "WITHDRAWN": 3,
+    "AVAILABLE": 1,
+    "NO_LONGER_AVAILABLE": 1,
+    "UNKNOWN": 1
+  },
+  "phase_breakdown": {
+    "PHASE1": 41,
+    "PHASE1,PHASE2": 26,
+    "PHASE2": 17,
+    "PHASE3": 12,
+    "NA": 4,
+    "EARLY_PHASE1": 2,
+    "PHASE2,PHASE3": 1
+  },
+  "top_whitespace_topics": [
+    {
+      "topic_id": "WS01",
+      "topic_en": "G12D/Y96D & H95Q Double-Mutant Resistance Binders",
+      "epmc_papers": 123,
+      "clinical_trials_count": 0,
+      "whitespace_score": 73.7,
+      "gap_tier": "Emerging Frontier (Underexplored)"
+    },
+    {
+      "topic_id": "WS04",
+      "topic_en": "Switch-I/II Groove-Anchored KRAS G12D PROTAC Degrader",
+      "epmc_papers": 32,
+      "clinical_trials_count": 0,
+      "whitespace_score": 71.2,
+      "gap_tier": "True White-Space (Unexplored Clinically)"
+    },
+    {
+      "topic_id": "WS02",
+      "topic_en": "KRAS G12D + EP300 / BET Epigenetic Reprogramming Combo",
+      "epmc_papers": 281,
+      "clinical_trials_count": 0,
+      "whitespace_score": 69.8,
+      "gap_tier": "Emerging Frontier (Underexplored)"
+    },
+    {
+      "topic_id": "WS03",
+      "topic_en": "KRAS G12D + YAP/TEAD Hippo Bypass Blockade in PDAC",
+      "epmc_papers": 341,
+      "clinical_trials_count": 0,
+      "whitespace_score": 68.8,
+      "gap_tier": "Emerging Frontier (Underexplored)"
+    },
+    {
+      "topic_id": "WS11",
+      "topic_en": "KRAS G12D + SHP2 / SOS1 Nucleotide-Exchange Blockade",
+      "epmc_papers": 509,
+      "clinical_trials_count": 0,
+      "whitespace_score": 65.2,
+      "gap_tier": "Emerging Frontier (Underexplored)"
+    },
+    {
+      "topic_id": "WS08",
+      "topic_en": "Oral Macrocyclic Peptide KRAS G12D Inhibitors (bRo5)",
+      "epmc_papers": 110,
+      "clinical_trials_count": 0,
+      "whitespace_score": 63.8,
+      "gap_tier": "Emerging Frontier (Underexplored)"
+    }
+  ]
+}

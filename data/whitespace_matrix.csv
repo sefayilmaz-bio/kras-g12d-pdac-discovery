@@ -1,0 +1,17 @@
+topic_id,topic_en,topic_tr,modality_family,epmc_papers,clinical_trials_count,sample_nct_ids,mechanistic_rationale,whitespace_score,gap_tier
+WS01,G12D/Y96D & H95Q Double-Mutant Resistance Binders,G12D/Y96D ve H95Q Çift-Mutant Direnç Aşan Bağlayıcılar,Switch-I/II & Tri-Complex,123,0,,95,73.7,Emerging Frontier (Underexplored)
+WS04,Switch-I/II Groove-Anchored KRAS G12D PROTAC Degrader,Switch-I/II Oluğu Çapalı KRAS G12D PROTAC Yıkıcı,PROTAC / Degrader,32,0,,88,71.2,True White-Space (Unexplored Clinically)
+WS02,KRAS G12D + EP300 / BET Epigenetic Reprogramming Combo,KRAS G12D + EP300/BET Epigenetik Direnç Kırma Kombinasyonu,Epigenetic Combo / Repurposing,281,0,,92,69.8,Emerging Frontier (Underexplored)
+WS03,KRAS G12D + YAP/TEAD Hippo Bypass Blockade in PDAC,PDAC'ta KRAS G12D + YAP/TEAD Hippo Kaçış Yolu Blokajı,Synthetic-Lethal Combo,341,0,,91,68.8,Emerging Frontier (Underexplored)
+WS11,KRAS G12D + SHP2 / SOS1 Nucleotide-Exchange Blockade,KRAS G12D + SHP2 / SOS1 Nükleotid Değişim Blokajı,Vertical MAPK Combo,509,0,,87,65.2,Emerging Frontier (Underexplored)
+WS08,Oral Macrocyclic Peptide KRAS G12D Inhibitors (bRo5),Oral Makrosiklik Peptit KRAS G12D İnhibitörleri (bRo5),Cyclic Peptide / Macrocycle,110,0,,82,63.8,Emerging Frontier (Underexplored)
+WS06,KRAS G12D + Autophagy / ULK1-2 Inhibition in PDAC,PDAC'ta KRAS G12D + Otofaji / ULK1-2 İnhibisyonu,Drug Repurposing / Combo,994,0,,86,63.5,Emerging Frontier (Underexplored)
+WS07,KRAS G12D + Ferroptosis / System xc- Sensitization,KRAS G12D + Ferroptoz / Sistem xc- Duyarlılaştırma,Metabolic / Repurposing,448,0,,84,63.1,Emerging Frontier (Underexplored)
+WS09,KRAS G12D + Stromal CAF / FAK Desmoplasia Co-Targeting,KRAS G12D + Stromal CAF / FAK Desmoplazi Eş-Hedefleme,Microenvironment Combo,1616,2,NCT03608631; NCT07020221,85,44.7,Active Early Clinical Space
+WS05,Covalent Asp12 Electrophile Warhead Optimization (ON-State),Kovalent Asp12 Elektrofil Başlık Optimizasyonu (ON-Durumu),Covalent / Tri-Complex,203,6,NCT06162221; NCT06040541; NCT07777822; NCT07621718,93,31.6,Active Early Clinical Space
+WS13,KRAS G12D Tri-Complex ON-State Molecular Glues,KRAS G12D Tri-Kompleks ON-Durumu Moleküler Tutkalları,Tri-Complex / Molecular Glue,326,6,NCT06162221; NCT06040541; NCT07777822; NCT07621718,95,31.5,Active Early Clinical Space
+WS12,KRAS G12D Targeted Protein Degraders (PROTAC / VHL / CRBN),KRAS G12D Hedefli Protein Yıkıcılar (PROTAC / VHL / CRBN),PROTAC / Degrader,374,6,NCT07483983; NCT05382559; NCT07395024; NCT07566052,94,30.9,Active Early Clinical Space
+WS14,Non-Covalent Switch-II Small Molecules (MRTX1133 / INCB161734),Kovalent-Olmayan Switch-II Küçük Moleküller (MRTX1133 / INCB161734),Direct Small Molecule,603,22,NCT07438106; NCT06385678; NCT07913360; NCT07026916,90,15.4,Crowded / Mature Clinical Space
+WS10,KRAS G12D + EGFR / Pan-ERBB Feedback Blockade,KRAS G12D + EGFR / Pan-ERBB Geri Bildirim Blokajı,Vertical RTK Combo,1774,23,NCT07644559; NCT06385678; NCT07913360; NCT06973564,90,13.9,Crowded / Mature Clinical Space
+WS15,KRAS G12D + Standard Chemotherapy (mFOLFIRINOX / Gem-NabP),KRAS G12D + Standart Kemoterapi (mFOLFIRINOX / Gem-NabP),Chemo Backbone Combo,1488,17,NCT07438106; NCT06179160; NCT07640295; NCT07621718,83,13.9,Crowded / Mature Clinical Space
+WS16,KRAS G12D Neoantigen TCR-T & mRNA Vaccines in PDAC,PDAC'ta KRAS G12D Neoantijen TCR-T ve mRNA Aşıları,Immunotherapy / Vaccine,1147,21,NCT06690281; NCT06484556; NCT05631899; NCT05254184,84,13.7,Crowded / Mature Clinical Space

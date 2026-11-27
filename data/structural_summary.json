@@ -1,0 +1,214 @@
+[
+  {
+    "pdb_id": "7RPZ",
+    "resolution_A": 1.3,
+    "title": "KRAS G12D in complex with MRTX-1133",
+    "pocket_type": "Switch-II Pocket (OFF-state)",
+    "modality": "Non-Covalent Small Molecule",
+    "kras_chain": "A",
+    "residue_12": "ASP",
+    "ligand_id": "6IC",
+    "ligand_heavy_atoms": 44,
+    "contacting_kras_residues": 23,
+    "total_kras_ligand_contacts_4p5A": 299,
+    "asp12_min_dist_A": 2.7,
+    "asp12_interaction": "Salt Bridge / Electrostatic (Asp12)",
+    "partner_chains": [],
+    "partner_ligand_contact_atoms": 0,
+    "kras_lysines_near_partner": [],
+    "top_anchor_residues": [
+      "GLU62 (2.85 A)",
+      "TYR64 (3.26 A)",
+      "TYR96 (3.29 A)",
+      "HIS95 (2.83 A)",
+      "ARG68 (3.01 A)",
+      "MET72 (3.6 A)",
+      "ASP12 (2.7 A)",
+      "GLN99 (3.46 A)"
+    ]
+  },
+  {
+    "pdb_id": "7T47",
+    "resolution_A": 1.27,
+    "title": "KRAS G12D (GppCp) with MRTX-1133",
+    "pocket_type": "Switch-II Pocket (ON-state)",
+    "modality": "Non-Covalent Small Molecule",
+    "kras_chain": "A",
+    "residue_12": "ASP",
+    "ligand_id": "6IC",
+    "ligand_heavy_atoms": 44,
+    "contacting_kras_residues": 22,
+    "total_kras_ligand_contacts_4p5A": 309,
+    "asp12_min_dist_A": 2.73,
+    "asp12_interaction": "Salt Bridge / Electrostatic (Asp12)",
+    "partner_chains": [],
+    "partner_ligand_contact_atoms": 0,
+    "kras_lysines_near_partner": [],
+    "top_anchor_residues": [
+      "GLU62 (3.0 A)",
+      "TYR64 (3.09 A)",
+      "TYR96 (3.27 A)",
+      "HIS95 (2.88 A)",
+      "MET72 (3.63 A)",
+      "ARG68 (2.95 A)",
+      "GLN99 (3.48 A)",
+      "ASP12 (2.73 A)"
+    ]
+  },
+  {
+    "pdb_id": "6GJ8",
+    "resolution_A": 1.65,
+    "title": "CRYSTAL STRUCTURE OF KRAS G12D (GPPCP) IN COMPLEX WITH BI 2852",
+    "pocket_type": "Switch-I/II Groove",
+    "modality": "Switch-I/II Groove Binder",
+    "kras_chain": "A",
+    "residue_12": "ASP",
+    "ligand_id": "F0K",
+    "ligand_heavy_atoms": 39,
+    "contacting_kras_residues": 11,
+    "total_kras_ligand_contacts_4p5A": 150,
+    "asp12_min_dist_A": null,
+    "asp12_interaction": "No direct contact (>4.5 A)",
+    "partner_chains": [],
+    "partner_ligand_contact_atoms": 0,
+    "kras_lysines_near_partner": [],
+    "top_anchor_residues": [
+      "LYS5 (3.68 A)",
+      "LEU56 (3.61 A)",
+      "ASP54 (2.75 A)",
+      "THR74 (3.47 A)",
+      "SER39 (2.71 A)",
+      "TYR71 (3.48 A)",
+      "GLU37 (2.57 A)",
+      "GLN70 (3.72 A)"
+    ]
+  },
+  {
+    "pdb_id": "8TBK",
+    "resolution_A": 1.26,
+    "title": "Tricomplex of RMC-7977, KRAS G12C, and CypA",
+    "pocket_type": "Tri-Complex Molecular Glue Interface",
+    "modality": "Molecular Glue / Tri-Complex",
+    "kras_chain": "A",
+    "residue_12": "CYS",
+    "ligand_id": "ZNI",
+    "ligand_heavy_atoms": 62,
+    "contacting_kras_residues": 8,
+    "total_kras_ligand_contacts_4p5A": 118,
+    "asp12_min_dist_A": null,
+    "asp12_interaction": "No direct contact (>4.5 A)",
+    "partner_chains": [
+      "B",
+      "C",
+      "D"
+    ],
+    "partner_ligand_contact_atoms": 70,
+    "kras_lysines_near_partner": [
+      {
+        "lys_resseq": 5,
+        "min_dist_to_partner_A": 7.05
+      },
+      {
+        "lys_resseq": 16,
+        "min_dist_to_partner_A": 12.84
+      },
+      {
+        "lys_resseq": 42,
+        "min_dist_to_partner_A": 7.62
+      },
+      {
+        "lys_resseq": 88,
+        "min_dist_to_partner_A": 12.18
+      },
+      {
+        "lys_resseq": 104,
+        "min_dist_to_partner_A": 10.09
+      },
+      {
+        "lys_resseq": 117,
+        "min_dist_to_partner_A": 12.27
+      },
+      {
+        "lys_resseq": 147,
+        "min_dist_to_partner_A": 14.38
+      },
+      {
+        "lys_resseq": 167,
+        "min_dist_to_partner_A": 10.75
+      },
+      {
+        "lys_resseq": 169,
+        "min_dist_to_partner_A": 19.63
+      }
+    ],
+    "top_anchor_residues": [
+      "TYR64 (3.4 A)",
+      "ILE36 (3.38 A)",
+      "PRO34 (3.53 A)",
+      "GLN61 (3.38 A)",
+      "MET67 (3.7 A)",
+      "THR35 (3.37 A)",
+      "ALA59 (3.59 A)",
+      "TYR32 (3.72 A)"
+    ]
+  },
+  {
+    "pdb_id": "8QU8",
+    "resolution_A": 3.5,
+    "title": "PROTAC-mediated complex of KRAS with VHL/Elongin-B/Elongin-C/Cullin-2/Rbx1",
+    "pocket_type": "PROTAC Ternary Interface (VHL)",
+    "modality": "PROTAC Degrader",
+    "kras_chain": "F",
+    "residue_12": "VAL",
+    "ligand_id": "WYL",
+    "ligand_heavy_atoms": 72,
+    "contacting_kras_residues": 16,
+    "total_kras_ligand_contacts_4p5A": 213,
+    "asp12_min_dist_A": null,
+    "asp12_interaction": "No direct contact (>4.5 A)",
+    "partner_chains": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "partner_ligand_contact_atoms": 43,
+    "kras_lysines_near_partner": [
+      {
+        "lys_resseq": 16,
+        "min_dist_to_partner_A": 18.32
+      },
+      {
+        "lys_resseq": 88,
+        "min_dist_to_partner_A": 9.17
+      },
+      {
+        "lys_resseq": 101,
+        "min_dist_to_partner_A": 7.89
+      },
+      {
+        "lys_resseq": 104,
+        "min_dist_to_partner_A": 15.62
+      },
+      {
+        "lys_resseq": 128,
+        "min_dist_to_partner_A": 21.99
+      },
+      {
+        "lys_resseq": 169,
+        "min_dist_to_partner_A": 18.14
+      }
+    ],
+    "top_anchor_residues": [
+      "GLU62 (2.87 A)",
+      "GLN99 (2.79 A)",
+      "TYR96 (3.41 A)",
+      "HIS95 (2.86 A)",
+      "TYR64 (3.63 A)",
+      "MET72 (3.5 A)",
+      "ARG68 (3.43 A)",
+      "GLU63 (2.83 A)"
+    ]
+  }
+]

@@ -1,0 +1,81 @@
+pdb_id,pocket_type,ligand_id,kras_chain,resseq,resname,min_dist_A,n_heavy_contacts_4p5A,closest_protein_atom,closest_ligand_atom,interaction_type
+7RPZ,Switch-II Pocket (OFF-state),6IC,A,9,VAL,3.45,6,CG1,F23,Hydrophobic / vdW
+7RPZ,Switch-II Pocket (OFF-state),6IC,A,10,GLY,3.45,3,O,C15,Hydrophobic / vdW
+7RPZ,Switch-II Pocket (OFF-state),6IC,A,11,ALA,4.34,4,C,C15,Hydrophobic / vdW
+7RPZ,Switch-II Pocket (OFF-state),6IC,A,12,ASP,2.7,15,OD1,N05,Salt Bridge / Electrostatic (Asp12)
+7RPZ,Switch-II Pocket (OFF-state),6IC,A,58,THR,4.45,1,OG1,C33,Hydrophobic / vdW
+7RPZ,Switch-II Pocket (OFF-state),6IC,A,59,ALA,3.93,8,C,C11,Hydrophobic / vdW
+7RPZ,Switch-II Pocket (OFF-state),6IC,A,60,GLY,2.79,14,O,N05,Hydrogen Bond
+7RPZ,Switch-II Pocket (OFF-state),6IC,A,61,GLN,4.17,5,C,C13,Hydrophobic / vdW
+7RPZ,Switch-II Pocket (OFF-state),6IC,A,62,GLU,2.85,55,OE2,N06,Salt Bridge / Polar Anchor
+7RPZ,Switch-II Pocket (OFF-state),6IC,A,63,GLU,3.33,8,O,C16,Hydrophobic / vdW
+7RPZ,Switch-II Pocket (OFF-state),6IC,A,64,TYR,3.26,33,OH,N01,Hydrogen Bond
+7RPZ,Switch-II Pocket (OFF-state),6IC,A,65,SER,4.12,2,O,O02,Hydrophobic / vdW
+7RPZ,Switch-II Pocket (OFF-state),6IC,A,68,ARG,3.01,23,NE,N03,Salt Bridge / Polar Anchor
+7RPZ,Switch-II Pocket (OFF-state),6IC,A,69,ASP,2.63,10,OD1,O02,Salt Bridge / Polar Anchor
+7RPZ,Switch-II Pocket (OFF-state),6IC,A,72,MET,3.6,18,CB,C21,Hydrophobic / vdW
+7RPZ,Switch-II Pocket (OFF-state),6IC,A,88,LYS,4.14,2,NZ,C31,Hydrophobic / vdW
+7RPZ,Switch-II Pocket (OFF-state),6IC,A,92,ASP,4.0,5,OD1,C26,Hydrophobic / vdW
+7RPZ,Switch-II Pocket (OFF-state),6IC,A,95,HIS,2.83,28,NE2,N01,Salt Bridge / Polar Anchor
+7RPZ,Switch-II Pocket (OFF-state),6IC,A,96,TYR,3.29,29,OH,C03,Hydrogen Bond
+7RPZ,Switch-II Pocket (OFF-state),6IC,A,99,GLN,3.46,15,CG,F01,Hydrophobic / vdW
+7RPZ,Switch-II Pocket (OFF-state),6IC,A,100,ILE,3.51,8,CG1,F23,Hydrophobic / vdW
+7RPZ,Switch-II Pocket (OFF-state),6IC,A,102,ARG,3.76,3,NH2,C18,Hydrophobic / vdW
+7RPZ,Switch-II Pocket (OFF-state),6IC,A,103,VAL,3.94,4,CG2,C21,Hydrophobic / vdW
+7T47,Switch-II Pocket (ON-state),6IC,A,9,VAL,3.42,6,CG1,F23,Hydrophobic / vdW
+7T47,Switch-II Pocket (ON-state),6IC,A,10,GLY,3.4,3,O,C15,Hydrophobic / vdW
+7T47,Switch-II Pocket (ON-state),6IC,A,11,ALA,4.3,3,CA,C14,Hydrophobic / vdW
+7T47,Switch-II Pocket (ON-state),6IC,A,12,ASP,2.73,15,OD1,N05,Salt Bridge / Electrostatic (Asp12)
+7T47,Switch-II Pocket (ON-state),6IC,A,59,ALA,3.94,6,C,C11,Hydrophobic / vdW
+7T47,Switch-II Pocket (ON-state),6IC,A,60,GLY,2.78,13,O,N05,Hydrogen Bond
+7T47,Switch-II Pocket (ON-state),6IC,A,61,GLN,3.87,7,O,C05,Hydrophobic / vdW
+7T47,Switch-II Pocket (ON-state),6IC,A,62,GLU,3.0,54,OE2,N06,Salt Bridge / Polar Anchor
+7T47,Switch-II Pocket (ON-state),6IC,A,63,GLU,3.39,8,O,C16,Hydrophobic / vdW
+7T47,Switch-II Pocket (ON-state),6IC,A,64,TYR,3.09,35,OH,N01,Hydrogen Bond
+7T47,Switch-II Pocket (ON-state),6IC,A,65,SER,3.92,2,O,O02,Hydrophobic / vdW
+7T47,Switch-II Pocket (ON-state),6IC,A,68,ARG,2.95,22,NE,N03,Salt Bridge / Polar Anchor
+7T47,Switch-II Pocket (ON-state),6IC,A,69,ASP,2.68,9,OD1,O02,Salt Bridge / Polar Anchor
+7T47,Switch-II Pocket (ON-state),6IC,A,72,MET,3.63,23,CG,C19,Hydrophobic / vdW
+7T47,Switch-II Pocket (ON-state),6IC,A,88,LYS,4.03,2,NZ,C31,Hydrophobic / vdW
+7T47,Switch-II Pocket (ON-state),6IC,A,92,ASP,3.66,10,CG,C26,Hydrophobic / vdW
+7T47,Switch-II Pocket (ON-state),6IC,A,95,HIS,2.88,27,NE2,N01,Salt Bridge / Polar Anchor
+7T47,Switch-II Pocket (ON-state),6IC,A,96,TYR,3.27,29,OH,C03,Hydrogen Bond
+7T47,Switch-II Pocket (ON-state),6IC,A,99,GLN,3.48,20,CG,F01,Hydrophobic / vdW
+7T47,Switch-II Pocket (ON-state),6IC,A,100,ILE,3.48,7,CG1,F23,Hydrophobic / vdW
+7T47,Switch-II Pocket (ON-state),6IC,A,102,ARG,3.82,3,NH2,C18,Hydrophobic / vdW
+7T47,Switch-II Pocket (ON-state),6IC,A,103,VAL,3.88,5,CG2,C21,Hydrophobic / vdW
+6GJ8,Switch-I/II Groove,F0K,A,5,LYS,3.68,27,CG,C21,Hydrophobic / vdW
+6GJ8,Switch-I/II Groove,F0K,A,6,LEU,3.71,6,O,C21,Hydrophobic / vdW
+6GJ8,Switch-I/II Groove,F0K,A,7,VAL,3.44,3,CG2,C20,Hydrophobic / vdW
+6GJ8,Switch-I/II Groove,F0K,A,37,GLU,2.57,8,OE2,O1,Salt Bridge / Polar Anchor
+6GJ8,Switch-I/II Groove,F0K,A,39,SER,2.71,14,OG,N38,Hydrogen Bond
+6GJ8,Switch-I/II Groove,F0K,A,54,ASP,2.75,23,OD1,N13,Salt Bridge / Polar Anchor
+6GJ8,Switch-I/II Groove,F0K,A,56,LEU,3.61,25,CB,C21,Hydrophobic / vdW
+6GJ8,Switch-I/II Groove,F0K,A,70,GLN,3.72,7,CG,C4,Hydrophobic / vdW
+6GJ8,Switch-I/II Groove,F0K,A,71,TYR,3.48,14,CB,O1,Pi-Stacking / Aromatic
+6GJ8,Switch-I/II Groove,F0K,A,74,THR,3.47,19,CG2,O2,Hydrophobic / vdW
+6GJ8,Switch-I/II Groove,F0K,A,75,GLY,3.59,4,N,C19,Hydrophobic / vdW
+8TBK,Tri-Complex Molecular Glue Interface,ZNI,A,32,TYR,3.72,1,O,C11,Pi-Stacking / Aromatic
+8TBK,Tri-Complex Molecular Glue Interface,ZNI,A,34,PRO,3.53,16,CB,S1,Hydrophobic / vdW
+8TBK,Tri-Complex Molecular Glue Interface,ZNI,A,35,THR,3.37,7,O,C16,Hydrophobic / vdW
+8TBK,Tri-Complex Molecular Glue Interface,ZNI,A,36,ILE,3.38,26,CD1,C17,Hydrophobic / vdW
+8TBK,Tri-Complex Molecular Glue Interface,ZNI,A,59,ALA,3.59,2,CB,C22,Hydrophobic / vdW
+8TBK,Tri-Complex Molecular Glue Interface,ZNI,A,61,GLN,3.38,15,NE2,C16,Hydrophobic / vdW
+8TBK,Tri-Complex Molecular Glue Interface,ZNI,A,64,TYR,3.4,40,CE2,C19,Pi-Stacking / Aromatic
+8TBK,Tri-Complex Molecular Glue Interface,ZNI,A,67,MET,3.7,11,CB,C24,Hydrophobic / vdW
+8QU8,PROTAC Ternary Interface (VHL),WYL,F,9,VAL,3.87,5,CG1,C46,Hydrophobic / vdW
+8QU8,PROTAC Ternary Interface (VHL),WYL,F,60,GLY,3.77,2,O,C30,Hydrophobic / vdW
+8QU8,PROTAC Ternary Interface (VHL),WYL,F,61,GLN,3.86,3,O,N38,Hydrophobic / vdW
+8QU8,PROTAC Ternary Interface (VHL),WYL,F,62,GLU,2.87,61,OE1,N19,Salt Bridge / Polar Anchor
+8QU8,PROTAC Ternary Interface (VHL),WYL,F,63,GLU,2.83,11,O,N40,Salt Bridge / Polar Anchor
+8QU8,PROTAC Ternary Interface (VHL),WYL,F,64,TYR,3.63,15,CD1,N40,Pi-Stacking / Aromatic
+8QU8,PROTAC Ternary Interface (VHL),WYL,F,68,ARG,3.43,13,NE,N38,Salt Bridge / Polar Anchor
+8QU8,PROTAC Ternary Interface (VHL),WYL,F,69,ASP,3.37,3,OD1,N40,Salt Bridge / Polar Anchor
+8QU8,PROTAC Ternary Interface (VHL),WYL,F,72,MET,3.5,14,CE,C37,Hydrophobic / vdW
+8QU8,PROTAC Ternary Interface (VHL),WYL,F,92,ASP,3.73,3,OD2,C18,Hydrophobic / vdW
+8QU8,PROTAC Ternary Interface (VHL),WYL,F,95,HIS,2.86,17,NE2,N33,Salt Bridge / Polar Anchor
+8QU8,PROTAC Ternary Interface (VHL),WYL,F,96,TYR,3.41,26,CD1,C45,Pi-Stacking / Aromatic
+8QU8,PROTAC Ternary Interface (VHL),WYL,F,99,GLN,2.79,27,NE2,O32,Hydrogen Bond
+8QU8,PROTAC Ternary Interface (VHL),WYL,F,100,ILE,4.14,3,CG1,C46,Hydrophobic / vdW
+8QU8,PROTAC Ternary Interface (VHL),WYL,F,102,ARG,3.48,9,NH2,S42,Salt Bridge / Polar Anchor
+8QU8,PROTAC Ternary Interface (VHL),WYL,F,103,VAL,4.08,1,CG1,S42,Hydrophobic / vdW

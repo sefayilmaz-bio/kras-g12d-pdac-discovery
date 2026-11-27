@@ -1,0 +1,53 @@
+{
+  "tier1_biochemical": {
+    "duration_weeks": "4-8",
+    "assays": [
+      {
+        "assay": "KRAS G12D (GDP & GppCp) vs WT-KRAS TR-FRET Binding & SOS1-Exchange",
+        "go_criteria": "IC50 < 50 nM on G12D; >50x selectivity vs WT KRAS"
+      },
+      {
+        "assay": "SPR (Biacore) Kinetics on G12D, G12D/Y96D, G12D/R68S, G12D/H95Q",
+        "go_criteria": "Kd < 100 nM; <5x loss on Y96D/H95Q for resistance-bypass candidates"
+      },
+      {
+        "assay": "NanoDSF Thermal Shift (Delta Tm) + VHL/CypA Ternary Complex AlphaLISA",
+        "go_criteria": "Delta Tm >= +4 C; ternary cooperativity alpha >= 1.5"
+      }
+    ]
+  },
+  "tier2_cellular": {
+    "duration_weeks": "6-10",
+    "assays": [
+      {
+        "assay": "PDAC Cell Panel (AsPC-1, PANC-1, HPAC, SW1990) 3D Spheroid CTG + pERK HTRF",
+        "go_criteria": "3D IC50 < 200 nM; pERK suppression >80% at 24h"
+      },
+      {
+        "assay": "Isogenic CRISPR Knock-in KRAS G12D/Y96D & HiBiT-KRAS Degradation Kinetics",
+        "go_criteria": "DC50 < 100 nM, Dmax > 80% within 6h (PROTACs); <3x IC50 shift"
+      },
+      {
+        "assay": "Combo Synergy (Bliss/Loewe) + 28-Day Clonogenic Relapse Assay (EP300/BET, YAP/TEAD, Ferroptosis)",
+        "go_criteria": "Bliss Synergy Score > +15; >85% reduction in 28-day persister colonies"
+      }
+    ]
+  },
+  "tier3_translational": {
+    "duration_weeks": "12-20",
+    "assays": [
+      {
+        "assay": "Patient-Derived PDAC Organoids (PDOs) + Pancreatic Stellate Cell (CAF) Co-Culture",
+        "go_criteria": "Sustained apoptosis (cleaved Caspase-3) across >=4/6 G12D PDO lines"
+      },
+      {
+        "assay": "Mouse PK / Desmoplastic Intratumoral Exposure (KPC Orthotopic PDAC Model)",
+        "go_criteria": "Free intratumoral drug concentration > 3x cellular IC90 for >= 12h"
+      },
+      {
+        "assay": "In-Vivo Efficacy & Biomarker PD (pERK, FOSL1, CYR61, Cleaved PARP)",
+        "go_criteria": ">60% tumor volume regression or durable TGI > 85% with <10% body-weight loss"
+      }
+    ]
+  }
+}
